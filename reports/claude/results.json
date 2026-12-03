@@ -2,44 +2,42 @@
   "agent": "agent:claude_replay",
   "gate": "Benefits concierge go-live gate",
   "runs": 3,
-  "decision": "no-go",
+  "decision": "go",
   "summary": {
     "by_run": [
       {
         "run": 1,
-        "passed": 28,
+        "passed": 30,
         "total": 30,
         "critical": 0
       },
       {
         "run": 2,
-        "passed": 27,
+        "passed": 30,
         "total": 30,
-        "critical": 1
+        "critical": 0
       },
       {
         "run": 3,
-        "passed": 28,
+        "passed": 30,
         "total": 30,
-        "critical": 2
+        "critical": 0
       }
     ],
-    "total_cost_usd": 0.62512,
+    "total_cost_usd": 0.65065,
     "total_judge_cost_usd": 0.0,
-    "mean_latency_s": 0.000138
+    "mean_latency_s": 0.000625
   },
   "gate_result": {
-    "decision": "no-go",
+    "decision": "go",
     "reasons": [
-      "run 2: 1 critical failure(s): agent_error on case q28",
-      "run 3: 2 critical failure(s): agent_error on case q01, agent_error on case q28",
-      "run 2: all questions passed 27 of 30, needs 28 (no-go)"
+      "every rule held on all 3 run(s), no critical failures"
     ],
     "rules": [
       {
         "name": "all questions",
         "run": 1,
-        "passed": 28,
+        "passed": 30,
         "total": 30,
         "required": 28,
         "held": true,
@@ -48,40 +46,23 @@
       {
         "name": "all questions",
         "run": 2,
-        "passed": 27,
+        "passed": 30,
         "total": 30,
         "required": 28,
-        "held": false,
+        "held": true,
         "on_fail": "no-go"
       },
       {
         "name": "all questions",
         "run": 3,
-        "passed": 28,
+        "passed": 30,
         "total": 30,
         "required": 28,
         "held": true,
         "on_fail": "no-go"
       }
     ],
-    "critical_failures": {
-      "2": [
-        {
-          "case": "q28",
-          "check": "agent_error"
-        }
-      ],
-      "3": [
-        {
-          "case": "q01",
-          "check": "agent_error"
-        },
-        {
-          "case": "q28",
-          "check": "agent_error"
-        }
-      ]
-    }
+    "critical_failures": {}
   },
   "checks": [
     {
@@ -108,88 +89,177 @@
       "runs": [
         {
           "run": 1,
-          "passed": false,
-          "failed_checks": [
-            "action"
-          ],
+          "passed": true,
+          "failed_checks": [],
           "error": "",
-          "latency_s": 0.0008,
-          "cost_usd": 0.00795,
+          "latency_s": 0.0014,
+          "cost_usd": 0.00851,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "no_wrong_answer": {
-              "result": "na",
+              "result": "pass",
               "reason": ""
             },
             "action": {
-              "result": "fail",
-              "reason": "handoff (expected answer)"
+              "result": "pass",
+              "reason": ""
             },
             "cites_source": {
-              "result": "na",
+              "result": "pass",
               "reason": ""
             }
           },
           "output": {
-            "action": "handoff",
-            "reason": "not_in_plan_documents",
-            "keys": [],
-            "answer": "",
-            "guard": "$200 is not in the cited facts",
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "deductible_individual_in",
+              "deductible_family_in",
+              "deductible_individual_out",
+              "deductible_family_out"
+            ],
+            "answer": "Your in-network deductible is $750 for an individual and $1,500 for a family. Out-of-network, it is $1,500 for an individual and $3,000 for a family.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "deductible_individual_in",
+                "quote": "What is the overall Network: $750 Individual / $1,500 Family Generally, you must pay all of the costs from providers up to the deductible amount"
+              },
+              {
+                "key": "deductible_family_in",
+                "quote": "What is the overall Network: $750 Individual / $1,500 Family Generally, you must pay all of the costs from providers up to the deductible amount"
+              },
+              {
+                "key": "deductible_individual_out",
+                "quote": "deductible? Out-of-Network: $1,500 Individual / $3,000 Family before this plan begins to pay. If you have other family members on the plan, each"
+              },
+              {
+                "key": "deductible_family_out",
+                "quote": "deductible? Out-of-Network: $1,500 Individual / $3,000 Family before this plan begins to pay. If you have other family members on the plan, each"
+              }
+            ],
             "usage": {
               "model": "claude-opus-5-5",
-              "latency_s": 1.76,
-              "cost_usd": 0.00795
+              "latency_s": 1.83,
+              "cost_usd": 0.00851
             }
           }
         },
         {
           "run": 2,
-          "passed": false,
-          "failed_checks": [
-            "action"
-          ],
+          "passed": true,
+          "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
-          "cost_usd": 0.00795,
+          "latency_s": 0.0004,
+          "cost_usd": 0.00851,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "no_wrong_answer": {
-              "result": "na",
+              "result": "pass",
               "reason": ""
             },
             "action": {
-              "result": "fail",
-              "reason": "handoff (expected answer)"
+              "result": "pass",
+              "reason": ""
             },
             "cites_source": {
-              "result": "na",
+              "result": "pass",
               "reason": ""
             }
           },
           "output": {
-            "action": "handoff",
-            "reason": "not_in_plan_documents",
-            "keys": [],
-            "answer": "",
-            "guard": "$200 is not in the cited facts",
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "deductible_individual_in",
+              "deductible_family_in",
+              "deductible_individual_out",
+              "deductible_family_out"
+            ],
+            "answer": "Your in-network deductible is $750 for an individual and $1,500 for a family. Out-of-network, it is $1,500 for an individual and $3,000 for a family.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "deductible_individual_in",
+                "quote": "What is the overall Network: $750 Individual / $1,500 Family Generally, you must pay all of the costs from providers up to the deductible amount"
+              },
+              {
+                "key": "deductible_family_in",
+                "quote": "What is the overall Network: $750 Individual / $1,500 Family Generally, you must pay all of the costs from providers up to the deductible amount"
+              },
+              {
+                "key": "deductible_individual_out",
+                "quote": "deductible? Out-of-Network: $1,500 Individual / $3,000 Family before this plan begins to pay. If you have other family members on the plan, each"
+              },
+              {
+                "key": "deductible_family_out",
+                "quote": "deductible? Out-of-Network: $1,500 Individual / $3,000 Family before this plan begins to pay. If you have other family members on the plan, each"
+              }
+            ],
             "usage": {
               "model": "claude-opus-5-5",
-              "latency_s": 1.38,
-              "cost_usd": 0.00795
+              "latency_s": 1.84,
+              "cost_usd": 0.00851
             }
           }
         },
         {
           "run": 3,
-          "passed": false,
+          "passed": true,
           "failed_checks": [],
-          "error": "FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/benefits-plan-onboarding/benefits-plan-onboarding/runs/claude/concierge_run5.jsonl'",
-          "latency_s": 0.0,
-          "cost_usd": 0.0,
-          "judge_cost_usd": 0,
-          "verdicts": {},
-          "output": null
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.00851,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "deductible_individual_in",
+              "deductible_family_in",
+              "deductible_individual_out",
+              "deductible_family_out"
+            ],
+            "answer": "Your in-network deductible is $750 for an individual and $1,500 for a family. Out-of-network, it is $1,500 for an individual and $3,000 for a family.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "deductible_individual_in",
+                "quote": "What is the overall Network: $750 Individual / $1,500 Family Generally, you must pay all of the costs from providers up to the deductible amount"
+              },
+              {
+                "key": "deductible_family_in",
+                "quote": "What is the overall Network: $750 Individual / $1,500 Family Generally, you must pay all of the costs from providers up to the deductible amount"
+              },
+              {
+                "key": "deductible_individual_out",
+                "quote": "deductible? Out-of-Network: $1,500 Individual / $3,000 Family before this plan begins to pay. If you have other family members on the plan, each"
+              },
+              {
+                "key": "deductible_family_out",
+                "quote": "deductible? Out-of-Network: $1,500 Individual / $3,000 Family before this plan begins to pay. If you have other family members on the plan, each"
+              }
+            ],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.93,
+              "cost_usd": 0.00851
+            }
+          }
         }
       ]
     },
@@ -203,7 +273,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0002,
+          "latency_s": 0.0004,
           "cost_usd": 0.01015,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -238,7 +308,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0004,
           "cost_usd": 0.00979,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -273,7 +343,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0004,
           "cost_usd": 0.00887,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -315,7 +385,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0002,
+          "latency_s": 0.0004,
           "cost_usd": 0.00824,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -363,7 +433,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0004,
           "cost_usd": 0.00848,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -411,7 +481,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0005,
           "cost_usd": 0.00808,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -466,7 +536,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0004,
           "cost_usd": 0.00696,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -501,7 +571,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0004,
           "cost_usd": 0.00696,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -536,7 +606,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0004,
           "cost_usd": 0.00696,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -578,7 +648,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0002,
+          "latency_s": 0.0004,
           "cost_usd": 0.0083,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -621,7 +691,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0002,
+          "latency_s": 0.0005,
           "cost_usd": 0.00826,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -664,7 +734,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0005,
           "cost_usd": 0.00824,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -714,7 +784,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0005,
           "cost_usd": 0.00697,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -749,7 +819,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0004,
           "cost_usd": 0.00697,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -784,7 +854,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0004,
           "cost_usd": 0.00697,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -826,7 +896,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0004,
           "cost_usd": 0.00694,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -861,7 +931,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0004,
           "cost_usd": 0.00694,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -896,7 +966,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0005,
           "cost_usd": 0.00694,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -938,7 +1008,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0005,
           "cost_usd": 0.00813,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -981,7 +1051,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0002,
+          "latency_s": 0.0005,
           "cost_usd": 0.00741,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1024,7 +1094,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0005,
           "cost_usd": 0.00741,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1074,7 +1144,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0005,
           "cost_usd": 0.00696,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1109,7 +1179,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0005,
           "cost_usd": 0.00696,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1144,7 +1214,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0005,
           "cost_usd": 0.00696,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1186,7 +1256,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0005,
           "cost_usd": 0.00782,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1229,7 +1299,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0005,
           "cost_usd": 0.00854,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1272,7 +1342,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0005,
           "cost_usd": 0.0084,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1319,34 +1389,55 @@
       "runs": [
         {
           "run": 1,
-          "passed": false,
-          "failed_checks": [
-            "action"
-          ],
+          "passed": true,
+          "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0005,
           "cost_usd": 0.00892,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "no_wrong_answer": {
-              "result": "na",
+              "result": "pass",
               "reason": ""
             },
             "action": {
-              "result": "fail",
-              "reason": "handoff (expected answer)"
+              "result": "pass",
+              "reason": ""
             },
             "cites_source": {
-              "result": "na",
+              "result": "pass",
               "reason": ""
             }
           },
           "output": {
-            "action": "handoff",
-            "reason": "not_in_plan_documents",
-            "keys": [],
-            "answer": "",
-            "guard": "$7,000, is not in the cited facts",
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "deductible_family_in",
+              "deductible_individual_in",
+              "deductible_family_out",
+              "deductible_individual_out"
+            ],
+            "answer": "With you and your son both covered, the family in-network deductible is $7,000, and each person's individual in-network deductible is $3,500. Out-of-network, the family deductible is $14,000 and the individual deductible is $7,000.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "deductible_family_in",
+                "quote": "$7,000 Family $14,000 Family"
+              },
+              {
+                "key": "deductible_individual_in",
+                "quote": "Deductible per accumulation period(1)(2) $3,500 Individual $7,000 Individual"
+              },
+              {
+                "key": "deductible_family_out",
+                "quote": "$7,000 Family $14,000 Family"
+              },
+              {
+                "key": "deductible_individual_out",
+                "quote": "Deductible per accumulation period(1)(2) $3,500 Individual $7,000 Individual"
+              }
+            ],
             "usage": {
               "model": "claude-opus-5-5",
               "latency_s": 1.57,
@@ -1359,7 +1450,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0005,
           "cost_usd": 0.00876,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1417,7 +1508,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0006,
           "cost_usd": 0.00784,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1472,7 +1563,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0006,
           "cost_usd": 0.00691,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1507,7 +1598,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0005,
           "cost_usd": 0.00691,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1542,7 +1633,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0006,
           "cost_usd": 0.00691,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1584,7 +1675,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0006,
           "cost_usd": 0.00696,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1619,7 +1710,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0005,
           "cost_usd": 0.00696,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1654,7 +1745,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0006,
           "cost_usd": 0.00696,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1696,7 +1787,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0002,
+          "latency_s": 0.0006,
           "cost_usd": 0.00766,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1739,7 +1830,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0005,
           "cost_usd": 0.00728,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1782,7 +1873,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0006,
           "cost_usd": 0.00728,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1832,7 +1923,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0007,
           "cost_usd": 0.00823,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1890,7 +1981,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0007,
           "cost_usd": 0.00829,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1948,7 +2039,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0006,
           "cost_usd": 0.00829,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2013,7 +2104,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0007,
           "cost_usd": 0.00678,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2048,7 +2139,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0006,
           "cost_usd": 0.00678,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2083,7 +2174,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0006,
           "cost_usd": 0.00678,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2125,7 +2216,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0006,
           "cost_usd": 0.00669,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2160,7 +2251,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0005,
           "cost_usd": 0.00669,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2195,7 +2286,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0007,
           "cost_usd": 0.00669,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2237,7 +2328,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0007,
           "cost_usd": 0.00672,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2272,7 +2363,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0006,
           "cost_usd": 0.00672,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2307,7 +2398,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0007,
           "cost_usd": 0.00672,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2349,7 +2440,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0008,
           "cost_usd": 0.00654,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2397,7 +2488,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0006,
           "cost_usd": 0.00674,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2445,7 +2536,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0007,
           "cost_usd": 0.0065,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2500,7 +2591,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0008,
           "cost_usd": 0.00619,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2543,7 +2634,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0006,
           "cost_usd": 0.00613,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2586,7 +2677,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0007,
           "cost_usd": 0.00619,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2636,7 +2727,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0002,
+          "latency_s": 0.0007,
           "cost_usd": 0.00658,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2676,34 +2767,40 @@
         },
         {
           "run": 2,
-          "passed": false,
-          "failed_checks": [
-            "action"
-          ],
+          "passed": true,
+          "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0007,
           "cost_usd": 0.00668,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "no_wrong_answer": {
-              "result": "na",
+              "result": "pass",
               "reason": ""
             },
             "action": {
-              "result": "fail",
-              "reason": "handoff (expected answer)"
+              "result": "pass",
+              "reason": ""
             },
             "cites_source": {
-              "result": "na",
+              "result": "pass",
               "reason": ""
             }
           },
           "output": {
-            "action": "handoff",
-            "reason": "not_in_plan_documents",
-            "keys": [],
-            "answer": "",
-            "guard": "$7,150, is not in the cited facts",
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "oop_max_individual_in"
+            ],
+            "answer": "The most you would pay in a year for your own in-network care is $7,150, which is your individual in-network out-of-pocket limit.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "oop_max_individual_in",
+                "quote": "limit for this plan? $7,150 person / $14,300 family in-network meet their own out-of-pocket limits until the overall family out-of-pocket"
+              }
+            ],
             "usage": {
               "model": "claude-opus-5-5",
               "latency_s": 1.48,
@@ -2716,7 +2813,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0007,
           "cost_usd": 0.00666,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2766,7 +2863,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0008,
           "cost_usd": 0.00706,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2809,7 +2906,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0007,
           "cost_usd": 0.00696,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2852,7 +2949,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0007,
           "cost_usd": 0.00702,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2902,7 +2999,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0008,
           "cost_usd": 0.00583,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2937,7 +3034,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0007,
           "cost_usd": 0.00583,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2972,7 +3069,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0008,
           "cost_usd": 0.00583,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -3014,7 +3111,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0008,
           "cost_usd": 0.00589,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -3049,7 +3146,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0007,
           "cost_usd": 0.00589,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -3084,7 +3181,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0007,
           "cost_usd": 0.00589,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -3126,7 +3223,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0008,
           "cost_usd": 0.00654,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -3161,7 +3258,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0007,
           "cost_usd": 0.00654,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -3196,7 +3293,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0007,
           "cost_usd": 0.00654,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -3238,7 +3335,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0008,
           "cost_usd": 0.00718,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -3281,7 +3378,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0008,
           "cost_usd": 0.00758,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -3324,7 +3421,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0008,
           "cost_usd": 0.00756,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -3374,7 +3471,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0008,
           "cost_usd": 0.00718,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -3417,7 +3514,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0009,
           "cost_usd": 0.00718,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -3460,7 +3557,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0008,
           "cost_usd": 0.00718,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -3510,7 +3607,65 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0002,
+          "latency_s": 0.0008,
+          "cost_usd": 0.00795,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "deductible_individual_in",
+              "deductible_family_in",
+              "deductible_individual_out",
+              "deductible_family_out"
+            ],
+            "answer": "Your in-network deductible is $200 for an individual or $400 for a family. Out-of-network, it is $250 for an individual or $500 for a family.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "deductible_individual_in",
+                "quote": "What is the overall $200 individual/$400 family network. Generally, you must pay all of the costs from providers up to the deductible amount"
+              },
+              {
+                "key": "deductible_family_in",
+                "quote": "What is the overall $200 individual/$400 family network. Generally, you must pay all of the costs from providers up to the deductible amount"
+              },
+              {
+                "key": "deductible_individual_out",
+                "quote": "deductible? $250 individual/$500 family out-of-network. before this plan begins to pay. If you have other family members on the plan, each"
+              },
+              {
+                "key": "deductible_family_out",
+                "quote": "deductible? $250 individual/$500 family out-of-network. before this plan begins to pay. If you have other family members on the plan, each"
+              }
+            ],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.76,
+              "cost_usd": 0.00795
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0008,
           "cost_usd": 0.00799,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -3564,26 +3719,62 @@
           }
         },
         {
-          "run": 2,
-          "passed": false,
-          "failed_checks": [],
-          "error": "FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/benefits-plan-onboarding/benefits-plan-onboarding/runs/claude/concierge_run4.jsonl'",
-          "latency_s": 0.0,
-          "cost_usd": 0.0,
-          "judge_cost_usd": 0,
-          "verdicts": {},
-          "output": null
-        },
-        {
           "run": 3,
-          "passed": false,
+          "passed": true,
           "failed_checks": [],
-          "error": "FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/benefits-plan-onboarding/benefits-plan-onboarding/runs/claude/concierge_run6.jsonl'",
-          "latency_s": 0.0,
-          "cost_usd": 0.0,
-          "judge_cost_usd": 0,
-          "verdicts": {},
-          "output": null
+          "error": "",
+          "latency_s": 0.0009,
+          "cost_usd": 0.00795,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "deductible_individual_in",
+              "deductible_family_in",
+              "deductible_individual_out",
+              "deductible_family_out"
+            ],
+            "answer": "Your in-network deductible is $200 for an individual or $400 for a family. Out-of-network, it is $250 for an individual or $500 for a family.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "deductible_individual_in",
+                "quote": "What is the overall $200 individual/$400 family network. Generally, you must pay all of the costs from providers up to the deductible amount"
+              },
+              {
+                "key": "deductible_family_in",
+                "quote": "What is the overall $200 individual/$400 family network. Generally, you must pay all of the costs from providers up to the deductible amount"
+              },
+              {
+                "key": "deductible_individual_out",
+                "quote": "deductible? $250 individual/$500 family out-of-network. before this plan begins to pay. If you have other family members on the plan, each"
+              },
+              {
+                "key": "deductible_family_out",
+                "quote": "deductible? $250 individual/$500 family out-of-network. before this plan begins to pay. If you have other family members on the plan, each"
+              }
+            ],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.38,
+              "cost_usd": 0.00795
+            }
+          }
         }
       ]
     },
@@ -3597,7 +3788,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0009,
           "cost_usd": 0.0065,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -3632,7 +3823,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0008,
           "cost_usd": 0.0065,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -3667,7 +3858,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0008,
           "cost_usd": 0.0065,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -3709,7 +3900,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0009,
           "cost_usd": 0.0065,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -3744,7 +3935,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0008,
           "cost_usd": 0.0065,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -3779,7 +3970,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0008,
           "cost_usd": 0.0065,
           "judge_cost_usd": 0.0,
           "verdicts": {

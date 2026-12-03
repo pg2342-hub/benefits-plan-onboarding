@@ -45,3 +45,9 @@ def test_cases_and_gold_line_up():
         if c["expected"]["action"] == "answer":
             vals = " ".join(v["value"] for v in c["input"]["facts"].values()).lower()
             assert all(m.lower() in vals for m in c["expected"]["must"]), c["id"]
+
+
+def test_guard_reads_amount_before_a_comma():
+    facts = {"deductible_family_in": {"value": "$7,000", "quote": "$7,000 Family"}}
+    out = guard("What's our deductible?", facts, {"action": "answer", "keys": ["deductible_family_in"], "answer": "In network it is $7,000, and that is per year."})
+    assert out["action"] == "answer"

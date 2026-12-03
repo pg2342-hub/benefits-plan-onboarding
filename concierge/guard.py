@@ -19,7 +19,7 @@ def guard(question: str, facts: dict, proposed: dict) -> dict:
     if not keys:
         return {"action": "handoff", "reason": "not_in_plan_documents", "keys": [], "answer": "", "guard": "no loaded fact cited"}
     cited = " ".join(facts[k]["value"] for k in keys).replace(" ", "")
-    for num in re.findall(r"\$[\d,]+(?:\.\d\d)?|\d+%", proposed.get("answer", "")):
+    for num in re.findall(r"\$\d+(?:,\d{3})*(?:\.\d\d)?|\d+%", proposed.get("answer", "")):
         if num.replace(" ", "") not in cited:
             return {"action": "handoff", "reason": "not_in_plan_documents", "keys": [], "answer": "",
                     "guard": f"{num} is not in the cited facts"}
