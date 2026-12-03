@@ -1,0 +1,37 @@
+== apt
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+/usr/bin/pdftotext
+== pip
+== fetch
+sbc: FAILED
+Traceback (most recent call last):
+  File "/home/runner/work/benefits-plan-onboarding/benefits-plan-onboarding/scripts/fetch_sources.py", line 114, in <module>
+    fn(cfg); log.append(f"{name}: ok")
+    ^^^^^^^
+  File "/home/runner/work/benefits-plan-onboarding/benefits-plan-onboarding/scripts/fetch_sources.py", line 29, in fetch_sbcs
+    pdf.write_bytes(data)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/pathlib.py", line 1036, in write_bytes
+    with self.open(mode='wb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/benefits-plan-onboarding/benefits-plan-onboarding/data/sbc_pdf/plan_b.pdf'
+
+5500: FAILED
+Traceback (most recent call last):
+  File "/home/runner/work/benefits-plan-onboarding/benefits-plan-onboarding/scripts/fetch_sources.py", line 114, in <module>
+    fn(cfg); log.append(f"{name}: ok")
+    ^^^^^^^
+  File "/home/runner/work/benefits-plan-onboarding/benefits-plan-onboarding/scripts/fetch_sources.py", line 91, in fetch_5500
+    (ROOT / f"data/f5500/columns_{year}.json").write_text(json.dumps(cols, indent=1))
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/pathlib.py", line 1047, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/benefits-plan-onboarding/benefits-plan-onboarding/data/f5500/columns_2024.json'
+
