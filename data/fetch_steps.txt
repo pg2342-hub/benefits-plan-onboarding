@@ -5,33 +5,49 @@ No VM guests are running outdated hypervisor (qemu) binaries on this host.
 /usr/bin/pdftotext
 == pip
 == fetch
-sbc: FAILED
-Traceback (most recent call last):
-  File "/home/runner/work/benefits-plan-onboarding/benefits-plan-onboarding/scripts/fetch_sources.py", line 114, in <module>
-    fn(cfg); log.append(f"{name}: ok")
-    ^^^^^^^
-  File "/home/runner/work/benefits-plan-onboarding/benefits-plan-onboarding/scripts/fetch_sources.py", line 29, in fetch_sbcs
-    pdf.write_bytes(data)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/pathlib.py", line 1036, in write_bytes
-    with self.open(mode='wb') as f:
-         ^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/pathlib.py", line 1013, in open
-    return io.open(self, mode, buffering, encoding, errors, newline)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/benefits-plan-onboarding/benefits-plan-onboarding/data/sbc_pdf/plan_b.pdf'
-
-5500: FAILED
-Traceback (most recent call last):
-  File "/home/runner/work/benefits-plan-onboarding/benefits-plan-onboarding/scripts/fetch_sources.py", line 114, in <module>
-    fn(cfg); log.append(f"{name}: ok")
-    ^^^^^^^
-  File "/home/runner/work/benefits-plan-onboarding/benefits-plan-onboarding/scripts/fetch_sources.py", line 91, in fetch_5500
-    (ROOT / f"data/f5500/columns_{year}.json").write_text(json.dumps(cols, indent=1))
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/pathlib.py", line 1047, in write_text
-    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/pathlib.py", line 1013, in open
-    return io.open(self, mode, buffering, encoding, errors, newline)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/benefits-plan-onboarding/benefits-plan-onboarding/data/f5500/columns_2024.json'
-
+[
+ {
+  "id": "plan_a",
+  "label": "University PPO, 2026",
+  "url": "https://www.brandeis.edu/human-resources/employee-benefits/health-benefits/medical/pdf/2026-ppo-sbc.pdf",
+  "ok": false,
+  "error": "HTTP Error 403: Forbidden"
+ },
+ {
+  "id": "plan_b",
+  "label": "University PPO, 2026",
+  "url": "https://hr.northwestern.edu/documents/benefits/sbc-ppo-2026.pdf",
+  "ok": true,
+  "sha256": "d512bc5dae0458ec974ad552b0d421afb35dd7a7521528e9589121b95f3c2f29",
+  "bytes": 304171,
+  "chars": 27573
+ },
+ {
+  "id": "plan_c",
+  "label": "Kaiser Permanente small-group PPO (CA), 2026",
+  "url": "https://business.kaiserpermanente.org/business/shared/ca/plans/2026/cs-ppo-19581-19582-ca-en-2026.pdf",
+  "ok": true,
+  "sha256": "c43ec6ca11b0e994a775bff328bce6491b8d1782783d9948a5519e6dfe9c991d",
+  "bytes": 438272,
+  "chars": 13806
+ },
+ {
+  "id": "plan_d",
+  "label": "UnitedHealthcare PPO 2250 (employer plan)",
+  "url": "https://edge.sitecorecloud.io/fisherinves7b70-fisher9c29-prod5fd1-8c3b/media/Project/MyFIRewards/Documents/US/UnitedHealthcare-PPO-2250-Summary-of-Benefits-Coverage.pdf",
+  "ok": true,
+  "sha256": "b174ede49130ecdf1e14e0152009d93b1477a389e87e23fb8370629bd1fdfe55",
+  "bytes": 312376,
+  "chars": 27562
+ },
+ {
+  "id": "plan_e",
+  "label": "Johns Hopkins Core PPO, 2026",
+  "url": "https://hr.jhu.edu/wp-content/uploads/2026-01-01-The-Johns-Hopkins-University-Core-PPO-Plan-Non-Bargaining.pdf",
+  "ok": false,
+  "error": "HTTP Error 403: Forbidden"
+ }
+]
+68742 health plans in Form 5500 2024; 41650 with insured health Schedule A -> /home/runner/work/benefits-plan-onboarding/benefits-plan-onboarding/data/f5500/health_insured_2024.csv
+sbc: ok
+5500: ok
