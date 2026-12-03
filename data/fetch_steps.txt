@@ -8,7 +8,7 @@ No VM guests are running outdated hypervisor (qemu) binaries on this host.
 [
  {
   "id": "plan_b",
-  "label": "University PPO, 2026",
+  "label": "Plan B: university PPO (UnitedHealthcare), standard SBC",
   "url": "https://hr.northwestern.edu/documents/benefits/sbc-ppo-2026.pdf",
   "ok": true,
   "sha256": "d512bc5dae0458ec974ad552b0d421afb35dd7a7521528e9589121b95f3c2f29",
@@ -17,7 +17,7 @@ No VM guests are running outdated hypervisor (qemu) binaries on this host.
  },
  {
   "id": "plan_c",
-  "label": "Kaiser Permanente small-group PPO (CA), 2026",
+  "label": "Plan C: Kaiser Permanente small-group PPO, carrier benefit summary (not SBC layout)",
   "url": "https://business.kaiserpermanente.org/business/shared/ca/plans/2026/cs-ppo-19581-19582-ca-en-2026.pdf",
   "ok": true,
   "sha256": "c43ec6ca11b0e994a775bff328bce6491b8d1782783d9948a5519e6dfe9c991d",
@@ -26,7 +26,7 @@ No VM guests are running outdated hypervisor (qemu) binaries on this host.
  },
  {
   "id": "plan_d",
-  "label": "UnitedHealthcare PPO 2250 (employer plan)",
+  "label": "Plan D: employer HSA PPO 2250 (UnitedHealthcare), standard SBC",
   "url": "https://edge.sitecorecloud.io/fisherinves7b70-fisher9c29-prod5fd1-8c3b/media/Project/MyFIRewards/Documents/US/UnitedHealthcare-PPO-2250-Summary-of-Benefits-Coverage.pdf",
   "ok": true,
   "sha256": "b174ede49130ecdf1e14e0152009d93b1477a389e87e23fb8370629bd1fdfe55",
@@ -35,7 +35,7 @@ No VM guests are running outdated hypervisor (qemu) binaries on this host.
  },
  {
   "id": "plan_e",
-  "label": "City employee PPO, 2025-26",
+  "label": "Plan E: public-employer PPO with two in-network tiers, standard SBC",
   "url": "https://www.nyc.gov/assets/olr/downloads/pdf/health/sbcs25-26/sbc-nyce-ppo.pdf",
   "ok": true,
   "sha256": "89d4b36f72289747be574891319f90a207bde9d0d2f273eafefca338a129366b",
@@ -44,7 +44,7 @@ No VM guests are running outdated hypervisor (qemu) binaries on this host.
  },
  {
   "id": "plan_f",
-  "label": "University PPO, 2026 (alternate)",
+  "label": "Plan F: college PPO (Highmark Blue Cross Blue Shield), standard SBC",
   "url": "https://www.kenyon.edu/files/resources/kenyon-college-g-actives-10513-41-42-sbc-8-26.pdf",
   "ok": true,
   "sha256": "0841cbb17783533e733aaa2944b5d9a6faa0296598c81050720a9498c6e5a8d2",
