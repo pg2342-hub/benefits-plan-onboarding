@@ -28,6 +28,9 @@ def fetch_sbcs(cfg):
             continue
         pdf.write_bytes(data)
         txt = ROOT / "data/sbc_text" / f"{s['id']}.txt"
+        if not data[:5] == b"%PDF-":
+            manifest.append({**s, "ok": False, "error": "not a PDF: " + data[:80].decode("latin-1")})
+            continue
         subprocess.run(["pdftotext", "-layout", str(pdf), str(txt)], check=True)
         manifest.append({**s, "ok": True, "sha256": hashlib.sha256(data).hexdigest(),
                          "bytes": len(data), "chars": len(txt.read_text(errors="ignore"))})
@@ -103,7 +106,13 @@ def fetch_5500(cfg):
 if __name__ == "__main__":
     cfg = yaml.safe_load((ROOT / "sources.yml").read_text())
     what = sys.argv[1:] or ["sbc", "5500"]
-    if "sbc" in what:
-        fetch_sbcs(cfg)
-    if "5500" in what:
-        fetch_5500(cfg)
+    import traceback
+    log = []
+    for name, fn in (("sbc", fetch_sbcs), ("5500", fetch_5500)):
+        if name in what:
+            try:
+                fn(cfg); log.append(f"{name}: ok")
+            except Exception:
+                log.append(f"{name}: FAILED\n" + traceback.format_exc())
+    (ROOT / "data/fetch_log.txt").write_text("\n".join(log) + "\n")
+    print("\n".join(log))
