@@ -8,8 +8,8 @@ No VM guests are running outdated hypervisor (qemu) binaries on this host.
 [
  {
   "id": "plan_a",
-  "label": "University PPO, 2026",
-  "url": "https://www.brandeis.edu/human-resources/employee-benefits/health-benefits/medical/pdf/2026-ppo-sbc.pdf",
+  "label": "Large employer UnitedHealthcare PPO, 2026",
+  "url": "https://my.aa.com/wp-content/uploads/2025/11/2026-UHC-SBC_PPO-80_AA-FINAL.pdf",
   "ok": false,
   "error": "HTTP Error 403: Forbidden"
  },
@@ -42,10 +42,21 @@ No VM guests are running outdated hypervisor (qemu) binaries on this host.
  },
  {
   "id": "plan_e",
-  "label": "Johns Hopkins Core PPO, 2026",
-  "url": "https://hr.jhu.edu/wp-content/uploads/2026-01-01-The-Johns-Hopkins-University-Core-PPO-Plan-Non-Bargaining.pdf",
-  "ok": false,
-  "error": "HTTP Error 403: Forbidden"
+  "label": "City employee PPO, 2025-26",
+  "url": "https://www.nyc.gov/assets/olr/downloads/pdf/health/sbcs25-26/sbc-nyce-ppo.pdf",
+  "ok": true,
+  "sha256": "89d4b36f72289747be574891319f90a207bde9d0d2f273eafefca338a129366b",
+  "bytes": 298078,
+  "chars": 38275
+ },
+ {
+  "id": "plan_f",
+  "label": "University PPO, 2026 (alternate)",
+  "url": "https://www.kenyon.edu/files/resources/kenyon-college-g-actives-10513-41-42-sbc-8-26.pdf",
+  "ok": true,
+  "sha256": "0841cbb17783533e733aaa2944b5d9a6faa0296598c81050720a9498c6e5a8d2",
+  "bytes": 501248,
+  "chars": 31641
  }
 ]
 68742 health plans in Form 5500 2024; 41650 with insured health Schedule A -> /home/runner/work/benefits-plan-onboarding/benefits-plan-onboarding/data/f5500/health_insured_2024.csv
