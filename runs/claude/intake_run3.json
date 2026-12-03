@@ -1,0 +1,373 @@
+{
+ "plan_b": {
+  "facts": {
+   "plan_type": {
+    "value": "PPO",
+    "quote": "Choice Plus PPO Plan"
+   },
+   "coverage_period": {
+    "value": "01/01/2026 \u2013 12/31/2026",
+    "quote": "Coverage Period: 01/01/2026 \u2013 12/31/2026"
+   },
+   "deductible_individual_in": {
+    "value": "$750",
+    "quote": "Network: $750 Individual / $1,500 Family"
+   },
+   "deductible_family_in": {
+    "value": "$1,500",
+    "quote": "Network: $750 Individual / $1,500 Family"
+   },
+   "deductible_individual_out": {
+    "value": "$1,500",
+    "quote": "Out-of-Network: $1,500 Individual / $3,000 Family"
+   },
+   "deductible_family_out": {
+    "value": "$3,000",
+    "quote": "Out-of-Network: $1,500 Individual / $3,000 Family"
+   },
+   "oop_max_individual_in": {
+    "value": "$3,000",
+    "quote": "Network: $3,000 Individual / $6,000 Family"
+   },
+   "oop_max_family_in": {
+    "value": "$6,000",
+    "quote": "Network: $3,000 Individual / $6,000 Family"
+   },
+   "oop_max_individual_out": {
+    "value": "$6,000",
+    "quote": "Out-of-Network: $6,000 Individual / $12,000 Family"
+   },
+   "oop_max_family_out": {
+    "value": "$12,000",
+    "quote": "Out-of-Network: $6,000 Individual / $12,000 Family"
+   },
+   "pcp_visit_in": {
+    "value": "$40 copay",
+    "quote": "$40 copay per visit,"
+   },
+   "specialist_visit_in": {
+    "value": "$55 copay",
+    "quote": "$55 copay per visit,"
+   },
+   "urgent_care_in": {
+    "value": "20% coinsurance",
+    "quote": "Urgent Care                     20% coinsurance"
+   },
+   "er_facility_in": {
+    "value": "$150 copay, then 20% coinsurance",
+    "quote": "$150 copay per visit, then 20%"
+   },
+   "generic_drugs_in": {
+    "value": "$10 copay",
+    "quote": "$10 Copayment"
+   },
+   "preventive_in": {
+    "value": "No charge",
+    "quote": "No Charge"
+   }
+  },
+  "usage": {
+   "model": "claude-opus-5-5",
+   "latency_s": 5.86,
+   "cost_usd": 0.04808,
+   "input_tokens": 8374,
+   "output_tokens": 729
+  }
+ },
+ "plan_c": {
+  "facts": {
+   "plan_type": {
+    "value": "PPO",
+    "quote": "PPO Plan"
+   },
+   "coverage_period": {
+    "value": "Calendar Year",
+    "quote": "The Accumulation Period for this Plan is Calendar Year"
+   },
+   "deductible_individual_in": {
+    "value": "$3,500",
+    "quote": "$3,500 Individual"
+   },
+   "deductible_family_in": {
+    "value": "$7,000",
+    "quote": "$7,000 Family"
+   },
+   "deductible_individual_out": {
+    "value": "$7,000",
+    "quote": "$7,000 Individual"
+   },
+   "deductible_family_out": {
+    "value": "$14,000",
+    "quote": "$14,000 Family"
+   },
+   "oop_max_individual_in": {
+    "value": "$6,500",
+    "quote": "$6,500 Individual"
+   },
+   "oop_max_family_in": {
+    "value": "$13,000",
+    "quote": "$13,000 Family"
+   },
+   "oop_max_individual_out": {
+    "value": "$13,000",
+    "quote": "$13,000 Individual"
+   },
+   "oop_max_family_out": {
+    "value": "$26,000",
+    "quote": "$26,000 Family"
+   },
+   "pcp_visit_in": {
+    "value": "$40 copay",
+    "quote": "Physician office visits                                   $40 Copayment(3)"
+   },
+   "specialist_visit_in": {
+    "value": "$40 copay",
+    "quote": "Specialty care                                            $40 Copayment(3)"
+   },
+   "urgent_care_in": {
+    "value": "$60 copay",
+    "quote": "Urgent Care                                               $60 Copayment(3)"
+   },
+   "er_facility_in": {
+    "value": "$150 copay per visit, then 30% coinsurance",
+    "quote": "$150 Copayment per visit, then 30%"
+   },
+   "generic_drugs_in": {
+    "value": "$15 copay",
+    "quote": "Generic drugs (30-day supply)                               $15 Copayment"
+   },
+   "preventive_in": {
+    "value": "No charge",
+    "quote": "Preventive screening services                                No charge(3)"
+   }
+  },
+  "usage": {
+   "model": "claude-opus-5-5",
+   "latency_s": 4.56,
+   "cost_usd": 0.03433,
+   "input_tokens": 5297,
+   "output_tokens": 657
+  }
+ },
+ "plan_d": {
+  "facts": {
+   "plan_type": {
+    "value": "PPO",
+    "quote": "HSA Choice Plus 2250 PPO Plan"
+   },
+   "coverage_period": {
+    "value": "01/01/2026 \u2013 12/31/2026",
+    "quote": "Coverage Period: 01/01/2026 \u2013 12/31/2026"
+   },
+   "deductible_individual_in": {
+    "value": "$2,250",
+    "quote": "Network: $2,250 Individual / $4,500 Family"
+   },
+   "deductible_family_in": {
+    "value": "$4,500",
+    "quote": "Network: $2,250 Individual / $4,500 Family"
+   },
+   "deductible_individual_out": {
+    "value": "$2,250",
+    "quote": "Out-of-Network: $2,250 Individual / $4,500 Family"
+   },
+   "deductible_family_out": {
+    "value": "$4,500",
+    "quote": "Out-of-Network: $2,250 Individual / $4,500 Family"
+   },
+   "oop_max_individual_in": {
+    "value": "$3,000",
+    "quote": "Network: $3,000 Individual / $5,500 Family"
+   },
+   "oop_max_family_in": {
+    "value": "$5,500",
+    "quote": "Network: $3,000 Individual / $5,500 Family"
+   },
+   "oop_max_individual_out": {
+    "value": "$3,000",
+    "quote": "Out-of-Network: $3,000 Individual / $5,500 Family"
+   },
+   "oop_max_family_out": {
+    "value": "$5,500",
+    "quote": "Out-of-Network: $3,000 Individual / $5,500 Family"
+   },
+   "pcp_visit_in": {
+    "value": "20% coinsurance",
+    "quote": "20% coinsurance           50% coinsurance"
+   },
+   "specialist_visit_in": {
+    "value": "20% coinsurance",
+    "quote": "Specialist visit                  20% coinsurance           50% coinsurance      None"
+   },
+   "urgent_care_in": {
+    "value": "20% coinsurance",
+    "quote": "Urgent care                         20% coinsurance            50% coinsurance      None"
+   },
+   "er_facility_in": {
+    "value": "20% coinsurance",
+    "quote": "Emergency room care                 20% coinsurance            *20% coinsurance     *Network deductible applies"
+   },
+   "generic_drugs_in": {
+    "value": "$10 copay",
+    "quote": "$10 copay"
+   },
+   "preventive_in": {
+    "value": "$35 copay",
+    "quote": "$35 copay per visit,"
+   }
+  },
+  "usage": {
+   "model": "claude-opus-5-5",
+   "latency_s": 5.39,
+   "cost_usd": 0.04828,
+   "input_tokens": 8100,
+   "output_tokens": 794
+  }
+ },
+ "plan_e": {
+  "facts": {
+   "plan_type": {
+    "value": "PPO",
+    "quote": "Plan Type: PPO"
+   },
+   "coverage_period": {
+    "value": "01/01/2026 \u2013 12/31/2026",
+    "quote": "Coverage Period: 01/01/2026 \u2013 12/31/2026"
+   },
+   "deductible_individual_in": {
+    "value": "$0",
+    "quote": "$0 person / $0 family in-network"
+   },
+   "deductible_family_in": {
+    "value": "$0",
+    "quote": "$0 person / $0 family in-network"
+   },
+   "deductible_individual_out": {
+    "value": "$200",
+    "quote": "$200 person / $500 family out-of-network"
+   },
+   "deductible_family_out": {
+    "value": "$500",
+    "quote": "$200 person / $500 family out-of-network"
+   },
+   "oop_max_individual_in": {
+    "value": "$7,150",
+    "quote": "$7,150 person / $14,300 family in-network"
+   },
+   "oop_max_family_in": {
+    "value": "$14,300",
+    "quote": "$7,150 person / $14,300 family in-network"
+   },
+   "oop_max_individual_out": {
+    "value": "Unlimited",
+    "quote": "Unlimited out-of-network annual total out-of-pocket"
+   },
+   "pcp_visit_in": {
+    "value": "No charge",
+    "quote": "illness       No charge                $15 copay per visit"
+   },
+   "specialist_visit_in": {
+    "value": "No charge",
+    "quote": "Specialist visit         No charge                $30 copay per visit"
+   },
+   "urgent_care_in": {
+    "value": "$25 copay per visit",
+    "quote": "$25 copay per visit"
+   },
+   "er_facility_in": {
+    "value": "$150 copay per visit",
+    "quote": "Emergency room care     $150 copay per visit"
+   },
+   "generic_drugs_in": {
+    "value": "20% coinsurance (min $5)",
+    "quote": "Retail: 20% coinsurance"
+   },
+   "preventive_in": {
+    "value": "No charge",
+    "quote": "screening /              No charge                No charge"
+   }
+  },
+  "usage": {
+   "model": "claude-opus-5-5",
+   "latency_s": 5.44,
+   "cost_usd": 0.05213,
+   "input_tokens": 9787,
+   "output_tokens": 649
+  }
+ },
+ "plan_f": {
+  "facts": {
+   "plan_type": {
+    "value": "PPO",
+    "quote": "Plan Type: PPO"
+   },
+   "coverage_period": {
+    "value": "01/01/2026 - 12/31/2026",
+    "quote": "Coverage Period: 01/01/2026 - 12/31/2026"
+   },
+   "deductible_individual_in": {
+    "value": "$200",
+    "quote": "$200 individual/$400 family network."
+   },
+   "deductible_family_in": {
+    "value": "$400",
+    "quote": "$200 individual/$400 family network."
+   },
+   "deductible_individual_out": {
+    "value": "$250",
+    "quote": "$250 individual/$500 family out-of-network."
+   },
+   "deductible_family_out": {
+    "value": "$500",
+    "quote": "$250 individual/$500 family out-of-network."
+   },
+   "oop_max_individual_in": {
+    "value": "$500",
+    "quote": "$500 individual/$1,000 family network."
+   },
+   "oop_max_family_in": {
+    "value": "$1,000",
+    "quote": "$500 individual/$1,000 family network."
+   },
+   "oop_max_individual_out": {
+    "value": "$1,000",
+    "quote": "$1,000 individual/$2,000 family out-of-"
+   },
+   "oop_max_family_out": {
+    "value": "$2,000",
+    "quote": "$1,000 individual/$2,000 family out-of-"
+   },
+   "pcp_visit_in": {
+    "value": "$10 copay",
+    "quote": "Primary care visit to treat an injury or illness          $10 copay/visit"
+   },
+   "specialist_visit_in": {
+    "value": "$10 copay",
+    "quote": "Specialist visit                                          $10 copay/visit"
+   },
+   "urgent_care_in": {
+    "value": "$10 copay",
+    "quote": "Urgent care                                      $10 copay/visit"
+   },
+   "er_facility_in": {
+    "value": "$20 copay",
+    "quote": "Emergency room care                              $20 copay/visit"
+   },
+   "generic_drugs_in": {
+    "value": "$5 copay",
+    "quote": "Generic drugs                                    $5 copay per"
+   },
+   "preventive_in": {
+    "value": "$10 copay/visit for preventive care visits; No charge for screening services and immunizations",
+    "quote": "Preventive care/screening/immunization                    $10 copay/visit for"
+   }
+  },
+  "usage": {
+   "model": "claude-opus-5-5",
+   "latency_s": 5.11,
+   "cost_usd": 0.04707,
+   "input_tokens": 8112,
+   "output_tokens": 731
+  }
+ }
+}

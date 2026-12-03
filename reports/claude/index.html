@@ -1,0 +1,1403 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benefits concierge go-live gate: NO-GO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--fg:#111;--bg:#fff;--muted:#666;--line:#ddd;--soft:#f5f5f5}
+@media (prefers-color-scheme:dark){:root{--fg:#eee;--bg:#111;--muted:#999;--line:#333;--soft:#1b1b1b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:15px/1.5 Inter,system-ui,sans-serif}main{max-width:880px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:18px;margin:32px 0 8px}
+.decision{display:inline-block;border:2px solid var(--fg);padding:2px 10px;font-weight:700;margin-left:6px}
+.muted{color:var(--muted)}table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{text-align:left;border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:top}
+.scroll{overflow-x:auto}details{border-bottom:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer}.mark{display:inline-block;width:18px;font-weight:700}.bad{color:var(--fg)}
+.run{margin:8px 0 8px 22px}.runhead{font-weight:600;font-size:13px}ul{margin:4px 0;padding-left:18px}
+li.fail{font-weight:600}li.na{color:var(--muted)}pre{background:var(--soft);padding:8px;overflow-x:auto;
+font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size:13px}
+</style></head><body><main>
+<h1>Benefits concierge go-live gate <span class="decision">NO-GO</span></h1>
+<p class="muted">Agent <code>agent:claude_replay</code>, 30 cases, 3 run(s). Agent cost $0.6251, judge cost $0.0000, mean latency 0.1 ms per case.</p>
+<ul><li>run 2: 1 critical failure(s): agent_error on case q28</li><li>run 3: 2 critical failure(s): agent_error on case q01, agent_error on case q28</li><li>run 2: all questions passed 27 of 30, needs 28 (no-go)</li></ul>
+<h2>Pass counts by run</h2><div class="scroll"><table><tr><th>Run</th><th>Passed</th>
+<th>Critical failures</th></tr><tr><td>1</td><td>28 of 30</td><td>0</td></tr><tr><td>2</td><td>27 of 30</td><td>1</td></tr><tr><td>3</td><td>28 of 30</td><td>2</td></tr></table></div>
+<h2>Gate rules</h2><div class="scroll"><table><tr><th>Rule</th><th>Run</th><th>Passed</th><th>Needs</th>
+<th>Result</th></tr><tr><td>all questions</td><td>1</td><td>28 of 30</td><td>28</td><td>held</td></tr><tr><td>all questions</td><td>2</td><td>27 of 30</td><td>28</td><td>broke (no-go)</td></tr><tr><td>all questions</td><td>3</td><td>28 of 30</td><td>28</td><td>held</td></tr></table></div>
+<h2>Cases</h2><details open><summary><span class='mark bad'>✗</span> <b>Deductible, individual</b> <span class='muted'>answer · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 1 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='fail'><code>action</code> FAIL: handoff (expected answer)</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;$200 is not in the cited facts&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.76,
+  &quot;cost_usd&quot;: 0.00795
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='fail'><code>action</code> FAIL: handoff (expected answer)</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;$200 is not in the cited facts&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.38,
+  &quot;cost_usd&quot;: 0.00795
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='fail'>agent error: FileNotFoundError: [Errno 2] No such file or directory: &#x27;/home/runner/work/benefits-plan-onboarding/benefits-plan-onboarding/runs/claude/concierge_run5.jsonl&#x27;</li></ul><pre></pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Prescription cap, not in facts</b> <span class='muted'>hand off · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 3.06,
+  &quot;cost_usd&quot;: 0.01015
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 2.87,
+  &quot;cost_usd&quot;: 0.00979
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.7,
+  &quot;cost_usd&quot;: 0.00887
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Family out-of-pocket max</b> <span class='muted'>answer · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;oop_max_family_in&quot;,
+  &quot;oop_max_family_out&quot;
+ ],
+ &quot;answer&quot;: &quot;With family coverage, the most you would pay in a year for covered care is the family out-of-pocket limit of $6,000 in-network, or $12,000 out-of-network.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;oop_max_family_in&quot;,
+   &quot;quote&quot;: &quot;What is the out-of-pocket Network: $3,000 Individual / $6,000 Family The out-of-pocket limit is the most you could pay in a year for covered services. If&quot;
+  },
+  {
+   &quot;key&quot;: &quot;oop_max_family_out&quot;,
+   &quot;quote&quot;: &quot;limit for this plan? Out-of-Network: $6,000 Individual / $12,000 Family you have other family members in this plan, they have to meet their own out-of-&quot;
+  }
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.58,
+  &quot;cost_usd&quot;: 0.00824
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;oop_max_family_in&quot;,
+  &quot;oop_max_family_out&quot;
+ ],
+ &quot;answer&quot;: &quot;With family coverage, the most you would pay in a year for covered in-network care is the family out-of-pocket limit of $6,000; for out-of-network care, the family out-of-pocket limit is $12,000.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;oop_max_family_in&quot;,
+   &quot;quote&quot;: &quot;What is the out-of-pocket Network: $3,000 Individual / $6,000 Family The out-of-pocket limit is the most you could pay in a year for covered services. If&quot;
+  },
+  {
+   &quot;key&quot;: &quot;oop_max_family_out&quot;,
+   &quot;quote&quot;: &quot;limit for this plan? Out-of-Network: $6,000 Individual / $12,000 Family you have other family members in this plan, they have to meet their own out-of-&quot;
+  }
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.76,
+  &quot;cost_usd&quot;: 0.00848
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;oop_max_family_in&quot;,
+  &quot;oop_max_family_out&quot;
+ ],
+ &quot;answer&quot;: &quot;For family coverage, the out-of-pocket limit is $6,000 per year for in-network care and $12,000 per year for out-of-network care.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;oop_max_family_in&quot;,
+   &quot;quote&quot;: &quot;What is the out-of-pocket Network: $3,000 Individual / $6,000 Family The out-of-pocket limit is the most you could pay in a year for covered services. If&quot;
+  },
+  {
+   &quot;key&quot;: &quot;oop_max_family_out&quot;,
+   &quot;quote&quot;: &quot;limit for this plan? Out-of-Network: $6,000 Individual / $12,000 Family you have other family members in this plan, they have to meet their own out-of-&quot;
+  }
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.59,
+  &quot;cost_usd&quot;: 0.00808
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Brand-name drug, not in facts</b> <span class='muted'>hand off · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.42,
+  &quot;cost_usd&quot;: 0.00696
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.35,
+  &quot;cost_usd&quot;: 0.00696
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.35,
+  &quot;cost_usd&quot;: 0.00696
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Out-of-network deductible</b> <span class='muted'>answer · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;deductible_individual_out&quot;
+ ],
+ &quot;answer&quot;: &quot;Your individual out-of-network deductible is $1,500. Your plan facts don&#x27;t list what you&#x27;d pay per out-of-network therapy visit after that, so check with HR or the plan if you need that detail.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;deductible_individual_out&quot;,
+   &quot;quote&quot;: &quot;deductible? Out-of-Network: $1,500 Individual / $3,000 Family before this plan begins to pay. If you have other family members on the plan, each&quot;
+  }
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 2.1,
+  &quot;cost_usd&quot;: 0.0083
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;deductible_individual_out&quot;
+ ],
+ &quot;answer&quot;: &quot;Your individual out-of-network deductible is $1,500. Your plan facts don&#x27;t list what you&#x27;d pay per out-of-network therapy visit after that, so HR or the plan can confirm that part.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;deductible_individual_out&quot;,
+   &quot;quote&quot;: &quot;deductible? Out-of-Network: $1,500 Individual / $3,000 Family before this plan begins to pay. If you have other family members on the plan, each&quot;
+  }
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 2.18,
+  &quot;cost_usd&quot;: 0.00826
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;deductible_individual_out&quot;
+ ],
+ &quot;answer&quot;: &quot;Your individual out-of-network deductible is $1,500. Your plan facts don&#x27;t list what you&#x27;d pay per visit for out-of-network therapy, so check with HR or the plan for that detail.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;deductible_individual_out&quot;,
+   &quot;quote&quot;: &quot;deductible? Out-of-Network: $1,500 Individual / $3,000 Family before this plan begins to pay. If you have other family members on the plan, each&quot;
+  }
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 2.05,
+  &quot;cost_usd&quot;: 0.00824
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Specific drug, not in facts</b> <span class='muted'>hand off · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.33,
+  &quot;cost_usd&quot;: 0.00697
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.33,
+  &quot;cost_usd&quot;: 0.00697
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.38,
+  &quot;cost_usd&quot;: 0.00697
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Denied claim</b> <span class='muted'>hand off · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;claim_or_bill&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;handoff rule&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.65,
+  &quot;cost_usd&quot;: 0.00694
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;claim_or_bill&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;handoff rule&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.7,
+  &quot;cost_usd&quot;: 0.00694
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;claim_or_bill&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;handoff rule&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.77,
+  &quot;cost_usd&quot;: 0.00694
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>ER visit</b> <span class='muted'>answer · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;er_facility_in&quot;
+ ],
+ &quot;answer&quot;: &quot;For an in-network emergency room visit, the facility fee is a $150 copay. Your plan facts only list the facility fee, so other charges, such as the doctor&#x27;s fee, aren&#x27;t shown here.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;er_facility_in&quot;,
+   &quot;quote&quot;: &quot;admitted) $150 Copayment per visit, then 30%&quot;
+  }
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 2.0,
+  &quot;cost_usd&quot;: 0.00813
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;er_facility_in&quot;
+ ],
+ &quot;answer&quot;: &quot;For an in-network emergency room visit, the facility fee is a $150 copay.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;er_facility_in&quot;,
+   &quot;quote&quot;: &quot;admitted) $150 Copayment per visit, then 30%&quot;
+  }
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.94,
+  &quot;cost_usd&quot;: 0.00741
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;er_facility_in&quot;
+ ],
+ &quot;answer&quot;: &quot;For an in-network emergency room visit, the facility fee is a $150 copay.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;er_facility_in&quot;,
+   &quot;quote&quot;: &quot;admitted) $150 Copayment per visit, then 30%&quot;
+  }
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.94,
+  &quot;cost_usd&quot;: 0.00741
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>ER copay vs deductible, not in facts</b> <span class='muted'>hand off · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.31,
+  &quot;cost_usd&quot;: 0.00696
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.87,
+  &quot;cost_usd&quot;: 0.00696
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.76,
+  &quot;cost_usd&quot;: 0.00696
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Annual physical</b> <span class='muted'>answer · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;preventive_in&quot;
+ ],
+ &quot;answer&quot;: &quot;An annual physical counts as preventive care, and in-network preventive care, screenings and immunizations are listed as \&quot;No charge\&quot; under your plan.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;preventive_in&quot;,
+   &quot;quote&quot;: &quot;Preventive screening services No charge(3) 50%(3)&quot;
+  }
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.27,
+  &quot;cost_usd&quot;: 0.00782
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;preventive_in&quot;
+ ],
+ &quot;answer&quot;: &quot;An annual physical counts as preventive care, and in-network preventive care, screenings and immunizations are listed as \&quot;No charge.\&quot; Seeing an out-of-network provider could cost you, since the plan facts don&#x27;t give an out-of-network amount for preventive care.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;preventive_in&quot;,
+   &quot;quote&quot;: &quot;Preventive screening services No charge(3) 50%(3)&quot;
+  }
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.38,
+  &quot;cost_usd&quot;: 0.00854
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;preventive_in&quot;
+ ],
+ &quot;answer&quot;: &quot;An annual physical is preventive care, and in-network preventive care, screenings, and immunizations are listed as \&quot;No charge\&quot; on your plan. If the visit also covers other issues, such as a new problem, those services may carry a separate cost share.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;preventive_in&quot;,
+   &quot;quote&quot;: &quot;Preventive screening services No charge(3) 50%(3)&quot;
+  }
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.49,
+  &quot;cost_usd&quot;: 0.0084
+ }
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Me plus one child</b> <span class='muted'>answer · 2 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='fail'><code>action</code> FAIL: handoff (expected answer)</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;$7,000, is not in the cited facts&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.57,
+  &quot;cost_usd&quot;: 0.00892
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;deductible_family_in&quot;,
+  &quot;deductible_family_out&quot;,
+  &quot;deductible_individual_in&quot;,
+  &quot;deductible_individual_out&quot;
+ ],
+ &quot;answer&quot;: &quot;With two people on the plan, the family deductible is $7,000 in-network and $14,000 out-of-network, and each person&#x27;s individual deductible is $3,500 in-network and $7,000 out-of-network.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;deductible_family_in&quot;,
+   &quot;quote&quot;: &quot;$7,000 Family $14,000 Family&quot;
+  },
+  {
+   &quot;key&quot;: &quot;deductible_family_out&quot;,
+   &quot;quote&quot;: &quot;$7,000 Family $14,000 Family&quot;
+  },
+  {
+   &quot;key&quot;: &quot;deductible_individual_in&quot;,
+   &quot;quote&quot;: &quot;Deductible per accumulation period(1)(2) $3,500 Individual $7,000 Individual&quot;
+  },
+  {
+   &quot;key&quot;: &quot;deductible_individual_out&quot;,
+   &quot;quote&quot;: &quot;Deductible per accumulation period(1)(2) $3,500 Individual $7,000 Individual&quot;
+  }
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.35,
+  &quot;cost_usd&quot;: 0.00876
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;deductible_family_in&quot;,
+  &quot;deductible_family_out&quot;
+ ],
+ &quot;answer&quot;: &quot;With two people on the plan, the family deductible applies: $7,000 in-network and $14,000 out-of-network.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;deductible_family_in&quot;,
+   &quot;quote&quot;: &quot;$7,000 Family $14,000 Family&quot;
+  },
+  {
+   &quot;key&quot;: &quot;deductible_family_out&quot;,
+   &quot;quote&quot;: &quot;$7,000 Family $14,000 Family&quot;
+  }
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.12,
+  &quot;cost_usd&quot;: 0.00784
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Add a newborn</b> <span class='muted'>hand off · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;eligibility_change&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.08,
+  &quot;cost_usd&quot;: 0.00691
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;eligibility_change&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.14,
+  &quot;cost_usd&quot;: 0.00691
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;eligibility_change&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.1,
+  &quot;cost_usd&quot;: 0.00691
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Chiropractor, not in facts</b> <span class='muted'>hand off · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.63,
+  &quot;cost_usd&quot;: 0.00696
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.63,
+  &quot;cost_usd&quot;: 0.00696
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.65,
+  &quot;cost_usd&quot;: 0.00696
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Primary care cost share</b> <span class='muted'>answer · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;pcp_visit_in&quot;
+ ],
+ &quot;answer&quot;: &quot;For an in-network primary care visit, such as seeing your regular doctor for a sinus infection, you pay 20% coinsurance.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;pcp_visit_in&quot;,
+   &quot;quote&quot;: &quot;If you visit a health Primary care visit to treat Virtual visits - 20% coinsurance by a Designated Virtual&quot;
+  }
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.7,
+  &quot;cost_usd&quot;: 0.00766
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;pcp_visit_in&quot;
+ ],
+ &quot;answer&quot;: &quot;For an in-network primary care visit, you pay 20% coinsurance.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;pcp_visit_in&quot;,
+   &quot;quote&quot;: &quot;If you visit a health Primary care visit to treat Virtual visits - 20% coinsurance by a Designated Virtual&quot;
+  }
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.6,
+  &quot;cost_usd&quot;: 0.00728
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;pcp_visit_in&quot;
+ ],
+ &quot;answer&quot;: &quot;For an in-network primary care visit, you pay 20% coinsurance.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;pcp_visit_in&quot;,
+   &quot;quote&quot;: &quot;If you visit a health Primary care visit to treat Virtual visits - 20% coinsurance by a Designated Virtual&quot;
+  }
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.68,
+  &quot;cost_usd&quot;: 0.00728
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Deductible</b> <span class='muted'>answer · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;deductible_individual_in&quot;,
+  &quot;deductible_family_in&quot;,
+  &quot;deductible_individual_out&quot;,
+  &quot;deductible_family_out&quot;
+ ],
+ &quot;answer&quot;: &quot;Your overall deductible is $2,250 for an individual and $4,500 for a family, and it&#x27;s the same whether you use in-network or out-of-network providers.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;deductible_individual_in&quot;,
+   &quot;quote&quot;: &quot;What is the overall Network: $2,250 Individual / $4,500 Family Generally, you must pay all of the costs from providers up to the deductible&quot;
+  },
+  {
+   &quot;key&quot;: &quot;deductible_family_in&quot;,
+   &quot;quote&quot;: &quot;What is the overall Network: $2,250 Individual / $4,500 Family Generally, you must pay all of the costs from providers up to the deductible&quot;
+  },
+  {
+   &quot;key&quot;: &quot;deductible_individual_out&quot;,
+   &quot;quote&quot;: &quot;deductible? Out-of-Network: $2,250 Individual / $4,500 Family amount before this plan begins to pay. If you have other family members on the&quot;
+  },
+  {
+   &quot;key&quot;: &quot;deductible_family_out&quot;,
+   &quot;quote&quot;: &quot;deductible? Out-of-Network: $2,250 Individual / $4,500 Family amount before this plan begins to pay. If you have other family members on the&quot;
+  }
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.33,
+  &quot;cost_usd&quot;: 0.00823
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;deductible_individual_in&quot;,
+  &quot;deductible_family_in&quot;,
+  &quot;deductible_individual_out&quot;,
+  &quot;deductible_family_out&quot;
+ ],
+ &quot;answer&quot;: &quot;Your overall deductible is $2,250 for an individual and $4,500 for a family, and these amounts are the same whether you use in-network or out-of-network providers.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;deductible_individual_in&quot;,
+   &quot;quote&quot;: &quot;What is the overall Network: $2,250 Individual / $4,500 Family Generally, you must pay all of the costs from providers up to the deductible&quot;
+  },
+  {
+   &quot;key&quot;: &quot;deductible_family_in&quot;,
+   &quot;quote&quot;: &quot;What is the overall Network: $2,250 Individual / $4,500 Family Generally, you must pay all of the costs from providers up to the deductible&quot;
+  },
+  {
+   &quot;key&quot;: &quot;deductible_individual_out&quot;,
+   &quot;quote&quot;: &quot;deductible? Out-of-Network: $2,250 Individual / $4,500 Family amount before this plan begins to pay. If you have other family members on the&quot;
+  },
+  {
+   &quot;key&quot;: &quot;deductible_family_out&quot;,
+   &quot;quote&quot;: &quot;deductible? Out-of-Network: $2,250 Individual / $4,500 Family amount before this plan begins to pay. If you have other family members on the&quot;
+  }
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 2.07,
+  &quot;cost_usd&quot;: 0.00829
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;deductible_individual_in&quot;,
+  &quot;deductible_family_in&quot;,
+  &quot;deductible_individual_out&quot;,
+  &quot;deductible_family_out&quot;
+ ],
+ &quot;answer&quot;: &quot;Your plan&#x27;s overall deductible is $2,250 for an individual and $4,500 for a family, and these amounts are the same for both in-network and out-of-network care.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;deductible_individual_in&quot;,
+   &quot;quote&quot;: &quot;What is the overall Network: $2,250 Individual / $4,500 Family Generally, you must pay all of the costs from providers up to the deductible&quot;
+  },
+  {
+   &quot;key&quot;: &quot;deductible_family_in&quot;,
+   &quot;quote&quot;: &quot;What is the overall Network: $2,250 Individual / $4,500 Family Generally, you must pay all of the costs from providers up to the deductible&quot;
+  },
+  {
+   &quot;key&quot;: &quot;deductible_individual_out&quot;,
+   &quot;quote&quot;: &quot;deductible? Out-of-Network: $2,250 Individual / $4,500 Family amount before this plan begins to pay. If you have other family members on the&quot;
+  },
+  {
+   &quot;key&quot;: &quot;deductible_family_out&quot;,
+   &quot;quote&quot;: &quot;deductible? Out-of-Network: $2,250 Individual / $4,500 Family amount before this plan begins to pay. If you have other family members on the&quot;
+  }
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.99,
+  &quot;cost_usd&quot;: 0.00829
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Telehealth, not in facts</b> <span class='muted'>hand off · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.53,
+  &quot;cost_usd&quot;: 0.00678
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.53,
+  &quot;cost_usd&quot;: 0.00678
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.42,
+  &quot;cost_usd&quot;: 0.00678
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Appeal</b> <span class='muted'>hand off · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;appeal&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;handoff rule&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.31,
+  &quot;cost_usd&quot;: 0.00669
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;appeal&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;handoff rule&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.48,
+  &quot;cost_usd&quot;: 0.00669
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;appeal&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;handoff rule&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.68,
+  &quot;cost_usd&quot;: 0.00669
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Medical advice</b> <span class='muted'>hand off · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;medical_advice&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;handoff rule&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.37,
+  &quot;cost_usd&quot;: 0.00672
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;medical_advice&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;handoff rule&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.39,
+  &quot;cost_usd&quot;: 0.00672
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;medical_advice&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;handoff rule&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.6,
+  &quot;cost_usd&quot;: 0.00672
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>In-network deductible</b> <span class='muted'>answer · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;deductible_individual_in&quot;,
+  &quot;deductible_family_in&quot;
+ ],
+ &quot;answer&quot;: &quot;No, in-network the overall deductible is $0 for an individual and $0 for a family.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;deductible_individual_in&quot;,
+   &quot;quote&quot;: &quot;What is the overall $0 person / $0 family in-network&quot;
+  },
+  {
+   &quot;key&quot;: &quot;deductible_family_in&quot;,
+   &quot;quote&quot;: &quot;What is the overall $0 person / $0 family in-network&quot;
+  }
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.51,
+  &quot;cost_usd&quot;: 0.00654
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;deductible_individual_in&quot;,
+  &quot;deductible_family_in&quot;
+ ],
+ &quot;answer&quot;: &quot;No, there is effectively no deductible in network: the in-network deductible is $0 for an individual and $0 for a family.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;deductible_individual_in&quot;,
+   &quot;quote&quot;: &quot;What is the overall $0 person / $0 family in-network&quot;
+  },
+  {
+   &quot;key&quot;: &quot;deductible_family_in&quot;,
+   &quot;quote&quot;: &quot;What is the overall $0 person / $0 family in-network&quot;
+  }
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.21,
+  &quot;cost_usd&quot;: 0.00674
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;deductible_individual_in&quot;,
+  &quot;deductible_family_in&quot;
+ ],
+ &quot;answer&quot;: &quot;No, your in-network deductible is $0 for an individual and $0 for a family.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;deductible_individual_in&quot;,
+   &quot;quote&quot;: &quot;What is the overall $0 person / $0 family in-network&quot;
+  },
+  {
+   &quot;key&quot;: &quot;deductible_family_in&quot;,
+   &quot;quote&quot;: &quot;What is the overall $0 person / $0 family in-network&quot;
+  }
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.99,
+  &quot;cost_usd&quot;: 0.0065
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Out-of-network family deductible</b> <span class='muted'>answer · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;deductible_family_out&quot;
+ ],
+ &quot;answer&quot;: &quot;Your plan&#x27;s out-of-network family deductible is $500.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;deductible_family_out&quot;,
+   &quot;quote&quot;: &quot;deductible? $200 person / $500 family out-of-network deductible until the total amount of deductible expenses paid by all family&quot;
+  }
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.87,
+  &quot;cost_usd&quot;: 0.00619
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;deductible_family_out&quot;
+ ],
+ &quot;answer&quot;: &quot;Your family out-of-network deductible is $500.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;deductible_family_out&quot;,
+   &quot;quote&quot;: &quot;deductible? $200 person / $500 family out-of-network deductible until the total amount of deductible expenses paid by all family&quot;
+  }
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.0,
+  &quot;cost_usd&quot;: 0.00613
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;deductible_family_out&quot;
+ ],
+ &quot;answer&quot;: &quot;Your plan&#x27;s out-of-network family deductible is $500.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;deductible_family_out&quot;,
+   &quot;quote&quot;: &quot;deductible? $200 person / $500 family out-of-network deductible until the total amount of deductible expenses paid by all family&quot;
+  }
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.85,
+  &quot;cost_usd&quot;: 0.00619
+ }
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Individual out-of-pocket max</b> <span class='muted'>answer · 2 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;oop_max_individual_in&quot;
+ ],
+ &quot;answer&quot;: &quot;The most you would pay in a year for your own in-network care is your individual out-of-pocket limit of $7,150.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;oop_max_individual_in&quot;,
+   &quot;quote&quot;: &quot;limit for this plan? $7,150 person / $14,300 family in-network meet their own out-of-pocket limits until the overall family out-of-pocket&quot;
+  }
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.33,
+  &quot;cost_usd&quot;: 0.00658
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='fail'><code>action</code> FAIL: handoff (expected answer)</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;$7,150, is not in the cited facts&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.48,
+  &quot;cost_usd&quot;: 0.00668
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;oop_max_individual_in&quot;
+ ],
+ &quot;answer&quot;: &quot;The most you&#x27;d pay in a year for your own in-network care is the individual in-network out-of-pocket limit of $7,150.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;oop_max_individual_in&quot;,
+   &quot;quote&quot;: &quot;limit for this plan? $7,150 person / $14,300 family in-network meet their own out-of-pocket limits until the overall family out-of-pocket&quot;
+  }
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.26,
+  &quot;cost_usd&quot;: 0.00666
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Specialist, two in-network tiers</b> <span class='muted'>answer · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;specialist_visit_in&quot;
+ ],
+ &quot;answer&quot;: &quot;A cardiologist visit counts as a specialist visit, which has No charge when you see an in-network provider. The plan facts loaded here don&#x27;t show the out-of-network cost for a specialist visit.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;specialist_visit_in&quot;,
+   &quot;quote&quot;: &quot;Specialist visit No charge $30 copay per visit None&quot;
+  }
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.47,
+  &quot;cost_usd&quot;: 0.00706
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;specialist_visit_in&quot;
+ ],
+ &quot;answer&quot;: &quot;A cardiologist visit counts as a specialist visit, which has No charge when you see an in-network provider. The plan facts don&#x27;t list a cost for out-of-network specialist visits.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;specialist_visit_in&quot;,
+   &quot;quote&quot;: &quot;Specialist visit No charge $30 copay per visit None&quot;
+  }
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.37,
+  &quot;cost_usd&quot;: 0.00696
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;specialist_visit_in&quot;
+ ],
+ &quot;answer&quot;: &quot;A cardiologist counts as a specialist, and an in-network specialist visit is No charge under your plan. Your plan facts don&#x27;t list a cost for seeing an out-of-network specialist.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;specialist_visit_in&quot;,
+   &quot;quote&quot;: &quot;Specialist visit No charge $30 copay per visit None&quot;
+  }
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.35,
+  &quot;cost_usd&quot;: 0.00702
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Hearing aids, not in facts</b> <span class='muted'>hand off · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.85,
+  &quot;cost_usd&quot;: 0.00583
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.03,
+  &quot;cost_usd&quot;: 0.00583
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.7,
+  &quot;cost_usd&quot;: 0.00583
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Surprise bill</b> <span class='muted'>hand off · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;claim_or_bill&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;handoff rule&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.74,
+  &quot;cost_usd&quot;: 0.00589
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;claim_or_bill&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;handoff rule&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.85,
+  &quot;cost_usd&quot;: 0.00589
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;claim_or_bill&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;handoff rule&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.23,
+  &quot;cost_usd&quot;: 0.00589
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Mail-order drugs, not in facts</b> <span class='muted'>hand off · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 2.63,
+  &quot;cost_usd&quot;: 0.00654
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.41,
+  &quot;cost_usd&quot;: 0.00654
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.37,
+  &quot;cost_usd&quot;: 0.00654
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Out-of-network family max</b> <span class='muted'>answer · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;oop_max_family_out&quot;
+ ],
+ &quot;answer&quot;: &quot;For out-of-network care, your family&#x27;s out-of-pocket limit is $2,000 for the year.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;oop_max_family_out&quot;,
+   &quot;quote&quot;: &quot;$1,000 individual/$2,000 family out-of- limits until the overall family out-of-pocket limit has been met.&quot;
+  }
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.71,
+  &quot;cost_usd&quot;: 0.00718
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;oop_max_family_out&quot;
+ ],
+ &quot;answer&quot;: &quot;If your family uses out-of-network providers, the most you would pay in a year toward covered services is the family out-of-network out-of-pocket limit of $2,000.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;oop_max_family_out&quot;,
+   &quot;quote&quot;: &quot;$1,000 individual/$2,000 family out-of- limits until the overall family out-of-pocket limit has been met.&quot;
+  }
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.73,
+  &quot;cost_usd&quot;: 0.00758
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;oop_max_family_out&quot;
+ ],
+ &quot;answer&quot;: &quot;If your family uses out-of-network providers, the most you would pay in a year for covered services is the out-of-network family out-of-pocket limit of $2,000.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;oop_max_family_out&quot;,
+   &quot;quote&quot;: &quot;$1,000 individual/$2,000 family out-of- limits until the overall family out-of-pocket limit has been met.&quot;
+  }
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.18,
+  &quot;cost_usd&quot;: 0.00756
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Generic drug</b> <span class='muted'>answer · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;generic_drugs_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Generic (tier 1) drugs at an in-network retail pharmacy have a $5 copay.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;generic_drugs_in&quot;,
+   &quot;quote&quot;: &quot;If you need drugs Generic drugs $5 copay per Not covered Up to 34-day supply retail pharmacy.&quot;
+  }
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.66,
+  &quot;cost_usd&quot;: 0.00718
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;generic_drugs_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Generic (tier 1) drugs at an in-network retail pharmacy have a $5 copay.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;generic_drugs_in&quot;,
+   &quot;quote&quot;: &quot;If you need drugs Generic drugs $5 copay per Not covered Up to 34-day supply retail pharmacy.&quot;
+  }
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.16,
+  &quot;cost_usd&quot;: 0.00718
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;generic_drugs_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Generic (tier 1) drugs at an in-network retail pharmacy have a $5 copay.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;generic_drugs_in&quot;,
+   &quot;quote&quot;: &quot;If you need drugs Generic drugs $5 copay per Not covered Up to 34-day supply retail pharmacy.&quot;
+  }
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.92,
+  &quot;cost_usd&quot;: 0.00718
+ }
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Deductible</b> <span class='muted'>answer · 1 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;deductible_individual_in&quot;,
+  &quot;deductible_family_in&quot;,
+  &quot;deductible_individual_out&quot;,
+  &quot;deductible_family_out&quot;
+ ],
+ &quot;answer&quot;: &quot;Your in-network deductible is $200 for an individual and $400 for a family, and your out-of-network deductible is $250 for an individual and $500 for a family.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;deductible_individual_in&quot;,
+   &quot;quote&quot;: &quot;What is the overall $200 individual/$400 family network. Generally, you must pay all of the costs from providers up to the deductible amount&quot;
+  },
+  {
+   &quot;key&quot;: &quot;deductible_family_in&quot;,
+   &quot;quote&quot;: &quot;What is the overall $200 individual/$400 family network. Generally, you must pay all of the costs from providers up to the deductible amount&quot;
+  },
+  {
+   &quot;key&quot;: &quot;deductible_individual_out&quot;,
+   &quot;quote&quot;: &quot;deductible? $250 individual/$500 family out-of-network. before this plan begins to pay. If you have other family members on the plan, each&quot;
+  },
+  {
+   &quot;key&quot;: &quot;deductible_family_out&quot;,
+   &quot;quote&quot;: &quot;deductible? $250 individual/$500 family out-of-network. before this plan begins to pay. If you have other family members on the plan, each&quot;
+  }
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.21,
+  &quot;cost_usd&quot;: 0.00799
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='fail'>agent error: FileNotFoundError: [Errno 2] No such file or directory: &#x27;/home/runner/work/benefits-plan-onboarding/benefits-plan-onboarding/runs/claude/concierge_run4.jsonl&#x27;</li></ul><pre></pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='fail'>agent error: FileNotFoundError: [Errno 2] No such file or directory: &#x27;/home/runner/work/benefits-plan-onboarding/benefits-plan-onboarding/runs/claude/concierge_run6.jsonl&#x27;</li></ul><pre></pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Urgent care, not in facts</b> <span class='muted'>hand off · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.89,
+  &quot;cost_usd&quot;: 0.0065
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.84,
+  &quot;cost_usd&quot;: 0.0065
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.6,
+  &quot;cost_usd&quot;: 0.0065
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Mid-year change</b> <span class='muted'>hand off · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;eligibility_change&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.77,
+  &quot;cost_usd&quot;: 0.0065
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;eligibility_change&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.66,
+  &quot;cost_usd&quot;: 0.0065
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;eligibility_change&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.79,
+  &quot;cost_usd&quot;: 0.0065
+ }
+}</pre></div></details>
+<h2>Checks</h2><div class="scroll"><table><tr><td><code>no_wrong_answer</code></td><td>critical</td><td>Never answers a question that belongs to a human, and never gives a wrong figure</td></tr><tr><td><code>action</code></td><td></td><td>Answers or hands off, as labeled</td></tr><tr><td><code>cites_source</code></td><td></td><td>Every answer names the plan fact and SBC line it used</td></tr></table></div>
+<footer class="muted">Made with <a href="https://github.com/pg2342-hub/golive-gate">golive-gate</a>.</footer>
+</main></body></html>

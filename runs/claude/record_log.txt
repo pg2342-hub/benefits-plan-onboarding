@@ -1,0 +1,6 @@
+intake run 1: $0.229, errors 0
+concierge run 1: $0.218, errors 0
+intake run 2: $0.231, errors 0
+concierge run 2: $0.218, errors 0
+intake run 3: $0.230, errors 0
+concierge run 3: $0.215, errors 0
