@@ -34,7 +34,7 @@ Scored against 62 hand-labeled facts (`data/gold_facts.yml`, `scripts/score_inta
 
 ## 3. Savings read (`scripts/savings_scan.py`)
 
-From the US Department of Labor Form 5500 and Schedule A datasets (2024), the scan places one employer's insured health plan against peers in the same state and size band: premium per participant, broker commissions as a share of premium, and their percentiles. A filing shows premiums and broker pay, not plan design or the employee and family mix, so a high cost per participant is a question for the first call, not proof of overpaying.
+From the US Department of Labor Form 5500 and Schedule A datasets (2024), the scan places one employer's insured health plan against peers in the same state and size band: premium per participant, broker pay (commissions plus fees) as a share of premium, and their percentiles. A filing shows premiums and broker pay, not plan design or the employee and family mix, so a high cost per participant is a question for the first call, not proof of overpaying. The read works for fully insured plans; self-funded plans report far less.
 
 ## Run it
 

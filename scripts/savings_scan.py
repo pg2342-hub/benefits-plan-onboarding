@@ -44,6 +44,8 @@ def scan(ein, rows):
     ppp = [f(x, "premium") / f(x, "participants_boy") for x in peers]
     cpct = [100 * f(x, "broker_comm") / f(x, "premium") for x in peers]
     paid_comm = [c for c in cpct if c > 0]
+    bpct = [100 * (f(x, "broker_comm") + f(x, "broker_fees")) / f(x, "premium") for x in peers]
+    me_b = 100 * (comm + fees) / prem
     me_ppp, me_c = prem / n, 100 * comm / prem
     med = st.median(ppp)
     return {
@@ -56,9 +58,13 @@ def scan(ein, rows):
                   "p25_premium_per_participant": round(st.quantiles(ppp, n=4)[0]),
                   "p75_premium_per_participant": round(st.quantiles(ppp, n=4)[2]),
                   "median_commission_pct_where_paid": round(st.median(paid_comm), 2),
-                  "share_paying_commission": round(100 * len(paid_comm) / len(peers))},
+                  "share_paying_commission": round(100 * len(paid_comm) / len(peers)),
+                  "median_broker_pay_pct": round(st.median(bpct), 2),
+                  "share_paying_broker_fees": round(100 * sum(1 for x in peers if f(x, "broker_fees") > 0) / len(peers))},
         "target_rank_premium_per_participant": pct_rank(me_ppp, ppp),
         "target_rank_commission_pct": pct_rank(me_c, cpct),
+        "broker_pay_pct": round(me_b, 2),
+        "target_rank_broker_pay_pct": pct_rank(me_b, bpct),
         "gap_to_peer_median_total": round(max(0, (me_ppp - med) * n)),
         "histogram": [round(x) for x in ppp],
     }

@@ -108,10 +108,10 @@ svg = f'''<svg viewBox="0 0 {W} {H}" role="img" aria-label="Premium per particip
 savings = f'''<h2 id="savings">Savings read from a public filing</h2>
 <p class="point">Before a first call, the scan reads one employer's public Form 5500 and Schedule A and places it against peers. Employer A is a {SCAN['participants']}-participant {SCAN['state']} employer with a fully insured {SCAN['carriers'].title()} plan, from its {SCAN['year']} filing.</p>
 <div class="kpis"><div><b>{money(SCAN['premium_per_participant'])}</b><span>premium per participant, {SCAN['target_rank_premium_per_participant']}th percentile of {P['count']} peers</span></div>
-<div><b>{money(SCAN['broker_commissions'])}</b><span>broker commissions, {SCAN['commission_pct']}% of premium; peers that pay commission median {P['median_commission_pct_where_paid']}%</span></div>
+<div><b>{money(SCAN['broker_commissions'] + SCAN['broker_fees'])}</b><span>broker pay (commissions plus fees), {SCAN['broker_pay_pct']}% of premium; peer median {P['median_broker_pay_pct']}%, rank {SCAN['target_rank_broker_pay_pct']}th percentile</span></div>
 <div><b>{money(SCAN['premium'])}</b><span>health premium on the filing</span></div></div>
 <figure class="fig">{svg}<figcaption>Premium per participant, {P['rule']}, rows with $3k to $30k per participant. Bars are counts of filings in $1.5k bands.</figcaption></figure>
-<p class="note">A filing shows premiums and broker pay, not plan design or the employee and family mix, so a high cost per participant is a question for the first call, not proof of overpaying. The commission line is the firmer number: it is what the broker was paid on this plan.</p>'''
+<p class="note">A filing shows premiums and broker pay, not plan design or the employee and family mix, so a high cost per participant is a question for the first call, not proof of overpaying. Broker pay is the firmer number: the carrier reports it on Schedule A for this plan. The read works for fully insured plans; self-funded plans show far less.</p>'''
 
 
 def plan_label(pid):

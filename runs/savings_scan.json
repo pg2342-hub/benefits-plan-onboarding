@@ -18,10 +18,14 @@
   "p25_premium_per_participant": 6309,
   "p75_premium_per_participant": 13993,
   "median_commission_pct_where_paid": 2.65,
-  "share_paying_commission": 77
+  "share_paying_commission": 77,
+  "median_broker_pay_pct": 2.91,
+  "share_paying_broker_fees": 44
  },
  "target_rank_premium_per_participant": 75,
  "target_rank_commission_pct": 89,
+ "broker_pay_pct": 4.13,
+ "target_rank_broker_pay_pct": 78,
  "gap_to_peer_median_total": 2891520,
  "histogram": [
   6633,
