@@ -80,19 +80,24 @@ def fetch_5500(cfg):
         p = plans.get(row.get("ACK_ID"))
         if not p or (row.get("WLFR_BNFT_HEALTH_IND") or "").strip() not in ("1", "Y", "y", "true"):
             continue
-        o = out.setdefault(p["ack_id"], {**p, "carriers": set(), "premium": 0.0, "claims_paid": 0.0,
-                                         "broker_comm": 0.0, "broker_fees": 0.0, "covered_eoy": 0.0})
+        exp_prem = fnum(row.get("WLFR_TOT_EARNED_PREM_AMT"))   # line 9a(3): experience-rated earned premium
+        nonexp_prem = fnum(row.get("WLFR_TOT_CHARGES_PAID_AMT"))  # line 10a: non-experience-rated premiums paid
+        o = out.setdefault(p["ack_id"], {**p, "carriers": set(), "premium": 0.0, "exp_premium": 0.0,
+                                         "incurred_claims": 0.0, "retention": 0.0, "broker_comm": 0.0,
+                                         "broker_fees": 0.0, "covered_eoy": 0.0})
         o["carriers"].add((row.get("INS_CARRIER_NAME") or "").strip())
-        o["premium"] += fnum(row.get("WLFR_TOT_EARNED_PREM_AMT"))
-        o["claims_paid"] += fnum(row.get("WLFR_TOT_CHARGES_PAID_AMT"))
+        o["premium"] += exp_prem + nonexp_prem
+        o["exp_premium"] += exp_prem
+        o["incurred_claims"] += fnum(row.get("WLFR_INCURRED_CLAIM_AMT"))  # line 9b(3), experience-rated only
+        o["retention"] += fnum(row.get("WLFR_RET_TOT_AMT"))
         o["broker_comm"] += fnum(row.get("INS_BROKER_COMM_TOT_AMT"))
         o["broker_fees"] += fnum(row.get("INS_BROKER_FEES_TOT_AMT"))
         o["covered_eoy"] += fnum(row.get("INS_PRSN_COVERED_EOY_CNT"))
     (ROOT / f"data/f5500/columns_{year}.json").write_text(json.dumps(cols, indent=1))
     path = ROOT / f"data/f5500/health_insured_{year}.csv"
     keys = ["ack_id", "ein", "sponsor", "plan_name", "plan_num", "state", "business_code", "plan_year_begin",
-            "participants_boy", "active_participants", "carriers", "premium", "claims_paid",
-            "broker_comm", "broker_fees", "covered_eoy"]
+            "participants_boy", "active_participants", "carriers", "premium", "exp_premium",
+            "incurred_claims", "retention", "broker_comm", "broker_fees", "covered_eoy"]
     with open(path, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=keys); w.writeheader()
         for o in out.values():
