@@ -1,0 +1,21 @@
+# Public inputs. Every file here is posted publicly by the plan sponsor or the US Department of Labor.
+sbcs:
+  - id: plan_a
+    label: "University PPO, 2026"
+    url: https://www.brandeis.edu/human-resources/employee-benefits/health-benefits/medical/pdf/2026-ppo-sbc.pdf
+  - id: plan_b
+    label: "University PPO, 2026"
+    url: https://hr.northwestern.edu/documents/benefits/sbc-ppo-2026.pdf
+  - id: plan_c
+    label: "Kaiser Permanente small-group PPO (CA), 2026"
+    url: https://business.kaiserpermanente.org/business/shared/ca/plans/2026/cs-ppo-19581-19582-ca-en-2026.pdf
+  - id: plan_d
+    label: "UnitedHealthcare PPO 2250 (employer plan)"
+    url: https://edge.sitecorecloud.io/fisherinves7b70-fisher9c29-prod5fd1-8c3b/media/Project/MyFIRewards/Documents/US/UnitedHealthcare-PPO-2250-Summary-of-Benefits-Coverage.pdf
+  - id: plan_e
+    label: "Johns Hopkins Core PPO, 2026"
+    url: https://hr.jhu.edu/wp-content/uploads/2026-01-01-The-Johns-Hopkins-University-Core-PPO-Plan-Non-Bargaining.pdf
+f5500:
+  year: 2024
+  base: "https://askebsa.dol.gov/FOIA%20Files/{year}/Latest/"
+  files: ["F_5500_{year}_Latest.zip", "F_SCH_A_{year}_Latest.zip"]
