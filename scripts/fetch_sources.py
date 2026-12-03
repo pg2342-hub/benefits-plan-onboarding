@@ -105,6 +105,8 @@ def fetch_5500(cfg):
 
 if __name__ == "__main__":
     cfg = yaml.safe_load((ROOT / "sources.yml").read_text())
+    for d in ("data/sbc_pdf", "data/sbc_text", "data/f5500"):
+        (ROOT / d).mkdir(parents=True, exist_ok=True)
     what = sys.argv[1:] or ["sbc", "5500"]
     import traceback
     log = []
