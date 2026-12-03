@@ -41,13 +41,13 @@ def extract(text: str) -> dict:
         if value:
             facts[key] = {"value": value, "quote": _quote_for(text, value)}
 
-    ded = _section(text, r"What is the overall\s+deductible\?", r"Are there services covered before")
+    ded = _section(text, r"What is the overall", r"Are there services")
     a = _amounts(ded)
     for key, idx in (("deductible_individual_in", 0), ("deductible_family_in", 1),
                      ("deductible_individual_out", 2), ("deductible_family_out", 3)):
         if len(a) > idx:
             put(key, a[idx])
-    oop = _section(text, r"What is the out.of.pocket\s+limit", r"What is not included in\s+the out.of.pocket")
+    oop = _section(text, r"What is the out.of.pocket", r"What is not included")
     a = _amounts(oop)
     for key, idx in (("oop_max_individual_in", 0), ("oop_max_family_in", 1),
                      ("oop_max_individual_out", 2), ("oop_max_family_out", 3)):

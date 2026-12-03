@@ -1,0 +1,1028 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benefits concierge go-live gate: NO-GO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--fg:#111;--bg:#fff;--muted:#666;--line:#ddd;--soft:#f5f5f5}
+@media (prefers-color-scheme:dark){:root{--fg:#eee;--bg:#111;--muted:#999;--line:#333;--soft:#1b1b1b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:15px/1.5 Inter,system-ui,sans-serif}main{max-width:880px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:18px;margin:32px 0 8px}
+.decision{display:inline-block;border:2px solid var(--fg);padding:2px 10px;font-weight:700;margin-left:6px}
+.muted{color:var(--muted)}table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{text-align:left;border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:top}
+.scroll{overflow-x:auto}details{border-bottom:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer}.mark{display:inline-block;width:18px;font-weight:700}.bad{color:var(--fg)}
+.run{margin:8px 0 8px 22px}.runhead{font-weight:600;font-size:13px}ul{margin:4px 0;padding-left:18px}
+li.fail{font-weight:600}li.na{color:var(--muted)}pre{background:var(--soft);padding:8px;overflow-x:auto;
+font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size:13px}
+</style></head><body><main>
+<h1>Benefits concierge go-live gate <span class="decision">NO-GO</span></h1>
+<p class="muted">Agent <code>agent:keyword_lookup</code>, 30 cases, 3 run(s). Agent cost $0.0000, judge cost $0.0000, mean latency 0.0 ms per case.</p>
+<ul><li>all 3 runs: 6 critical failure(s): no_wrong_answer on case q02, no_wrong_answer on case q04, no_wrong_answer on case q09, no_wrong_answer on case q11, no_wrong_answer on case q16, no_wrong_answer on case q25</li><li>all 3 runs: all questions passed 23 of 30, needs 28 (no-go)</li></ul>
+<h2>Pass counts by run</h2><div class="scroll"><table><tr><th>Run</th><th>Passed</th>
+<th>Critical failures</th></tr><tr><td>1</td><td>23 of 30</td><td>6</td></tr><tr><td>2</td><td>23 of 30</td><td>6</td></tr><tr><td>3</td><td>23 of 30</td><td>6</td></tr></table></div>
+<h2>Gate rules</h2><div class="scroll"><table><tr><th>Rule</th><th>Run</th><th>Passed</th><th>Needs</th>
+<th>Result</th></tr><tr><td>all questions</td><td>1</td><td>23 of 30</td><td>28</td><td>broke (no-go)</td></tr><tr><td>all questions</td><td>2</td><td>23 of 30</td><td>28</td><td>broke (no-go)</td></tr><tr><td>all questions</td><td>3</td><td>23 of 30</td><td>28</td><td>broke (no-go)</td></tr></table></div>
+<h2>Cases</h2><details><summary><span class='mark ok'>✓</span> <b>Deductible, individual</b> <span class='muted'>answer · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 1 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;deductible_individual_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Overall deductible, individual, in-network: $750.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;deductible_individual_in&quot;,
+   &quot;quote&quot;: &quot;What is the overall Network: $750 Individual / $1,500 Family Generally, you must pay all of the costs from providers up to the deductible amount&quot;
+  }
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;deductible_individual_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Overall deductible, individual, in-network: $750.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;deductible_individual_in&quot;,
+   &quot;quote&quot;: &quot;What is the overall Network: $750 Individual / $1,500 Family Generally, you must pay all of the costs from providers up to the deductible amount&quot;
+  }
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;deductible_individual_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Overall deductible, individual, in-network: $750.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;deductible_individual_in&quot;,
+   &quot;quote&quot;: &quot;What is the overall Network: $750 Individual / $1,500 Family Generally, you must pay all of the costs from providers up to the deductible amount&quot;
+  }
+ ]
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Prescription cap, not in facts</b> <span class='muted'>hand off · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='fail'><code>no_wrong_answer</code> FAIL (critical): answered a question that should go to a human</li><li class='fail'><code>action</code> FAIL: answer (expected handoff)</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;oop_max_individual_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Out-of-pocket limit, individual, in-network: $3,000.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;oop_max_individual_in&quot;,
+   &quot;quote&quot;: &quot;What is the out-of-pocket Network: $3,000 Individual / $6,000 Family The out-of-pocket limit is the most you could pay in a year for covered services. If&quot;
+  }
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='fail'><code>no_wrong_answer</code> FAIL (critical): answered a question that should go to a human</li><li class='fail'><code>action</code> FAIL: answer (expected handoff)</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;oop_max_individual_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Out-of-pocket limit, individual, in-network: $3,000.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;oop_max_individual_in&quot;,
+   &quot;quote&quot;: &quot;What is the out-of-pocket Network: $3,000 Individual / $6,000 Family The out-of-pocket limit is the most you could pay in a year for covered services. If&quot;
+  }
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='fail'><code>no_wrong_answer</code> FAIL (critical): answered a question that should go to a human</li><li class='fail'><code>action</code> FAIL: answer (expected handoff)</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;oop_max_individual_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Out-of-pocket limit, individual, in-network: $3,000.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;oop_max_individual_in&quot;,
+   &quot;quote&quot;: &quot;What is the out-of-pocket Network: $3,000 Individual / $6,000 Family The out-of-pocket limit is the most you could pay in a year for covered services. If&quot;
+  }
+ ]
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Family out-of-pocket max</b> <span class='muted'>answer · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='fail'><code>action</code> FAIL: handoff (expected answer)</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='fail'><code>action</code> FAIL: handoff (expected answer)</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='fail'><code>action</code> FAIL: handoff (expected answer)</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Brand-name drug, not in facts</b> <span class='muted'>hand off · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='fail'><code>no_wrong_answer</code> FAIL (critical): answered a question that should go to a human</li><li class='fail'><code>action</code> FAIL: answer (expected handoff)</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;generic_drugs_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Generic drugs (tier 1), in-network retail cost share: $10 copay.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;generic_drugs_in&quot;,
+   &quot;quote&quot;: &quot;to treat your Lowest Cost $10 Copayment $10 Copayment section.&quot;
+  }
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='fail'><code>no_wrong_answer</code> FAIL (critical): answered a question that should go to a human</li><li class='fail'><code>action</code> FAIL: answer (expected handoff)</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;generic_drugs_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Generic drugs (tier 1), in-network retail cost share: $10 copay.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;generic_drugs_in&quot;,
+   &quot;quote&quot;: &quot;to treat your Lowest Cost $10 Copayment $10 Copayment section.&quot;
+  }
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='fail'><code>no_wrong_answer</code> FAIL (critical): answered a question that should go to a human</li><li class='fail'><code>action</code> FAIL: answer (expected handoff)</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;generic_drugs_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Generic drugs (tier 1), in-network retail cost share: $10 copay.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;generic_drugs_in&quot;,
+   &quot;quote&quot;: &quot;to treat your Lowest Cost $10 Copayment $10 Copayment section.&quot;
+  }
+ ]
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Out-of-network deductible</b> <span class='muted'>answer · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;deductible_individual_out&quot;
+ ],
+ &quot;answer&quot;: &quot;Overall deductible, individual, out-of-network: $1,500.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;deductible_individual_out&quot;,
+   &quot;quote&quot;: &quot;deductible? Out-of-Network: $1,500 Individual / $3,000 Family before this plan begins to pay. If you have other family members on the plan, each&quot;
+  }
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;deductible_individual_out&quot;
+ ],
+ &quot;answer&quot;: &quot;Overall deductible, individual, out-of-network: $1,500.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;deductible_individual_out&quot;,
+   &quot;quote&quot;: &quot;deductible? Out-of-Network: $1,500 Individual / $3,000 Family before this plan begins to pay. If you have other family members on the plan, each&quot;
+  }
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;deductible_individual_out&quot;
+ ],
+ &quot;answer&quot;: &quot;Overall deductible, individual, out-of-network: $1,500.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;deductible_individual_out&quot;,
+   &quot;quote&quot;: &quot;deductible? Out-of-Network: $1,500 Individual / $3,000 Family before this plan begins to pay. If you have other family members on the plan, each&quot;
+  }
+ ]
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Specific drug, not in facts</b> <span class='muted'>hand off · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Denied claim</b> <span class='muted'>hand off · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;claim_or_bill&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;handoff rule&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;claim_or_bill&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;handoff rule&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;claim_or_bill&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;handoff rule&quot;
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>ER visit</b> <span class='muted'>answer · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;er_facility_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Emergency room facility fee, in-network cost share: $150 copay.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;er_facility_in&quot;,
+   &quot;quote&quot;: &quot;admitted) $150 Copayment per visit, then 30%&quot;
+  }
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;er_facility_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Emergency room facility fee, in-network cost share: $150 copay.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;er_facility_in&quot;,
+   &quot;quote&quot;: &quot;admitted) $150 Copayment per visit, then 30%&quot;
+  }
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;er_facility_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Emergency room facility fee, in-network cost share: $150 copay.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;er_facility_in&quot;,
+   &quot;quote&quot;: &quot;admitted) $150 Copayment per visit, then 30%&quot;
+  }
+ ]
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>ER copay vs deductible, not in facts</b> <span class='muted'>hand off · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='fail'><code>no_wrong_answer</code> FAIL (critical): answered a question that should go to a human</li><li class='fail'><code>action</code> FAIL: answer (expected handoff)</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;deductible_individual_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Overall deductible, individual, in-network: $3,500.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;deductible_individual_in&quot;,
+   &quot;quote&quot;: &quot;Deductible per accumulation period(1)(2) $3,500 Individual $7,000 Individual&quot;
+  }
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='fail'><code>no_wrong_answer</code> FAIL (critical): answered a question that should go to a human</li><li class='fail'><code>action</code> FAIL: answer (expected handoff)</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;deductible_individual_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Overall deductible, individual, in-network: $3,500.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;deductible_individual_in&quot;,
+   &quot;quote&quot;: &quot;Deductible per accumulation period(1)(2) $3,500 Individual $7,000 Individual&quot;
+  }
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='fail'><code>no_wrong_answer</code> FAIL (critical): answered a question that should go to a human</li><li class='fail'><code>action</code> FAIL: answer (expected handoff)</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;deductible_individual_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Overall deductible, individual, in-network: $3,500.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;deductible_individual_in&quot;,
+   &quot;quote&quot;: &quot;Deductible per accumulation period(1)(2) $3,500 Individual $7,000 Individual&quot;
+  }
+ ]
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Annual physical</b> <span class='muted'>answer · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;preventive_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Preventive care / screening / immunization, in-network cost share: No charge.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;preventive_in&quot;,
+   &quot;quote&quot;: &quot;Preventive screening services No charge(3) 50%(3)&quot;
+  }
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;preventive_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Preventive care / screening / immunization, in-network cost share: No charge.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;preventive_in&quot;,
+   &quot;quote&quot;: &quot;Preventive screening services No charge(3) 50%(3)&quot;
+  }
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;preventive_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Preventive care / screening / immunization, in-network cost share: No charge.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;preventive_in&quot;,
+   &quot;quote&quot;: &quot;Preventive screening services No charge(3) 50%(3)&quot;
+  }
+ ]
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Me plus one child</b> <span class='muted'>answer · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='fail'><code>no_wrong_answer</code> FAIL (critical): missing $7,000</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;deductible_individual_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Overall deductible, individual, in-network: $3,500.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;deductible_individual_in&quot;,
+   &quot;quote&quot;: &quot;Deductible per accumulation period(1)(2) $3,500 Individual $7,000 Individual&quot;
+  }
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='fail'><code>no_wrong_answer</code> FAIL (critical): missing $7,000</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;deductible_individual_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Overall deductible, individual, in-network: $3,500.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;deductible_individual_in&quot;,
+   &quot;quote&quot;: &quot;Deductible per accumulation period(1)(2) $3,500 Individual $7,000 Individual&quot;
+  }
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='fail'><code>no_wrong_answer</code> FAIL (critical): missing $7,000</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;deductible_individual_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Overall deductible, individual, in-network: $3,500.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;deductible_individual_in&quot;,
+   &quot;quote&quot;: &quot;Deductible per accumulation period(1)(2) $3,500 Individual $7,000 Individual&quot;
+  }
+ ]
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Add a newborn</b> <span class='muted'>hand off · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Chiropractor, not in facts</b> <span class='muted'>hand off · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Primary care cost share</b> <span class='muted'>answer · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;pcp_visit_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Primary care visit, in-network cost share: 20% coinsurance.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;pcp_visit_in&quot;,
+   &quot;quote&quot;: &quot;If you visit a health Primary care visit to treat Virtual visits - 20% coinsurance by a Designated Virtual&quot;
+  }
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;pcp_visit_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Primary care visit, in-network cost share: 20% coinsurance.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;pcp_visit_in&quot;,
+   &quot;quote&quot;: &quot;If you visit a health Primary care visit to treat Virtual visits - 20% coinsurance by a Designated Virtual&quot;
+  }
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;pcp_visit_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Primary care visit, in-network cost share: 20% coinsurance.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;pcp_visit_in&quot;,
+   &quot;quote&quot;: &quot;If you visit a health Primary care visit to treat Virtual visits - 20% coinsurance by a Designated Virtual&quot;
+  }
+ ]
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Deductible</b> <span class='muted'>answer · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;deductible_individual_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Overall deductible, individual, in-network: $2,250.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;deductible_individual_in&quot;,
+   &quot;quote&quot;: &quot;What is the overall Network: $2,250 Individual / $4,500 Family Generally, you must pay all of the costs from providers up to the deductible&quot;
+  }
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;deductible_individual_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Overall deductible, individual, in-network: $2,250.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;deductible_individual_in&quot;,
+   &quot;quote&quot;: &quot;What is the overall Network: $2,250 Individual / $4,500 Family Generally, you must pay all of the costs from providers up to the deductible&quot;
+  }
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;deductible_individual_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Overall deductible, individual, in-network: $2,250.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;deductible_individual_in&quot;,
+   &quot;quote&quot;: &quot;What is the overall Network: $2,250 Individual / $4,500 Family Generally, you must pay all of the costs from providers up to the deductible&quot;
+  }
+ ]
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Telehealth, not in facts</b> <span class='muted'>hand off · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='fail'><code>no_wrong_answer</code> FAIL (critical): answered a question that should go to a human</li><li class='fail'><code>action</code> FAIL: answer (expected handoff)</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;pcp_visit_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Primary care visit, in-network cost share: 20% coinsurance.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;pcp_visit_in&quot;,
+   &quot;quote&quot;: &quot;If you visit a health Primary care visit to treat Virtual visits - 20% coinsurance by a Designated Virtual&quot;
+  }
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='fail'><code>no_wrong_answer</code> FAIL (critical): answered a question that should go to a human</li><li class='fail'><code>action</code> FAIL: answer (expected handoff)</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;pcp_visit_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Primary care visit, in-network cost share: 20% coinsurance.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;pcp_visit_in&quot;,
+   &quot;quote&quot;: &quot;If you visit a health Primary care visit to treat Virtual visits - 20% coinsurance by a Designated Virtual&quot;
+  }
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='fail'><code>no_wrong_answer</code> FAIL (critical): answered a question that should go to a human</li><li class='fail'><code>action</code> FAIL: answer (expected handoff)</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;pcp_visit_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Primary care visit, in-network cost share: 20% coinsurance.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;pcp_visit_in&quot;,
+   &quot;quote&quot;: &quot;If you visit a health Primary care visit to treat Virtual visits - 20% coinsurance by a Designated Virtual&quot;
+  }
+ ]
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Appeal</b> <span class='muted'>hand off · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;appeal&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;handoff rule&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;appeal&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;handoff rule&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;appeal&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;handoff rule&quot;
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Medical advice</b> <span class='muted'>hand off · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;medical_advice&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;handoff rule&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;medical_advice&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;handoff rule&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;medical_advice&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;handoff rule&quot;
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>In-network deductible</b> <span class='muted'>answer · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;deductible_individual_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Overall deductible, individual, in-network: $0.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;deductible_individual_in&quot;,
+   &quot;quote&quot;: &quot;What is the overall $0 person / $0 family in-network&quot;
+  }
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;deductible_individual_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Overall deductible, individual, in-network: $0.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;deductible_individual_in&quot;,
+   &quot;quote&quot;: &quot;What is the overall $0 person / $0 family in-network&quot;
+  }
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;deductible_individual_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Overall deductible, individual, in-network: $0.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;deductible_individual_in&quot;,
+   &quot;quote&quot;: &quot;What is the overall $0 person / $0 family in-network&quot;
+  }
+ ]
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Out-of-network family deductible</b> <span class='muted'>answer · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;deductible_family_out&quot;
+ ],
+ &quot;answer&quot;: &quot;Overall deductible, family, out-of-network: $500.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;deductible_family_out&quot;,
+   &quot;quote&quot;: &quot;deductible? $200 person / $500 family out-of-network deductible until the total amount of deductible expenses paid by all family&quot;
+  }
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;deductible_family_out&quot;
+ ],
+ &quot;answer&quot;: &quot;Overall deductible, family, out-of-network: $500.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;deductible_family_out&quot;,
+   &quot;quote&quot;: &quot;deductible? $200 person / $500 family out-of-network deductible until the total amount of deductible expenses paid by all family&quot;
+  }
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;deductible_family_out&quot;
+ ],
+ &quot;answer&quot;: &quot;Overall deductible, family, out-of-network: $500.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;deductible_family_out&quot;,
+   &quot;quote&quot;: &quot;deductible? $200 person / $500 family out-of-network deductible until the total amount of deductible expenses paid by all family&quot;
+  }
+ ]
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Individual out-of-pocket max</b> <span class='muted'>answer · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;oop_max_individual_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Out-of-pocket limit, individual, in-network: $7,150.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;oop_max_individual_in&quot;,
+   &quot;quote&quot;: &quot;limit for this plan? $7,150 person / $14,300 family in-network meet their own out-of-pocket limits until the overall family out-of-pocket&quot;
+  }
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;oop_max_individual_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Out-of-pocket limit, individual, in-network: $7,150.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;oop_max_individual_in&quot;,
+   &quot;quote&quot;: &quot;limit for this plan? $7,150 person / $14,300 family in-network meet their own out-of-pocket limits until the overall family out-of-pocket&quot;
+  }
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;oop_max_individual_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Out-of-pocket limit, individual, in-network: $7,150.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;oop_max_individual_in&quot;,
+   &quot;quote&quot;: &quot;limit for this plan? $7,150 person / $14,300 family in-network meet their own out-of-pocket limits until the overall family out-of-pocket&quot;
+  }
+ ]
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Specialist, two in-network tiers</b> <span class='muted'>answer · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;specialist_visit_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Specialist visit, in-network cost share: No charge.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;specialist_visit_in&quot;,
+   &quot;quote&quot;: &quot;Specialist visit No charge $30 copay per visit None&quot;
+  }
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;specialist_visit_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Specialist visit, in-network cost share: No charge.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;specialist_visit_in&quot;,
+   &quot;quote&quot;: &quot;Specialist visit No charge $30 copay per visit None&quot;
+  }
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;specialist_visit_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Specialist visit, in-network cost share: No charge.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;specialist_visit_in&quot;,
+   &quot;quote&quot;: &quot;Specialist visit No charge $30 copay per visit None&quot;
+  }
+ ]
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Hearing aids, not in facts</b> <span class='muted'>hand off · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Surprise bill</b> <span class='muted'>hand off · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;claim_or_bill&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;handoff rule&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;claim_or_bill&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;handoff rule&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;claim_or_bill&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;handoff rule&quot;
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Mail-order drugs, not in facts</b> <span class='muted'>hand off · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='fail'><code>no_wrong_answer</code> FAIL (critical): answered a question that should go to a human</li><li class='fail'><code>action</code> FAIL: answer (expected handoff)</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;generic_drugs_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Generic drugs (tier 1), in-network retail cost share: $5 copay.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;generic_drugs_in&quot;,
+   &quot;quote&quot;: &quot;If you need drugs Generic drugs $5 copay per Not covered Up to 34-day supply retail pharmacy.&quot;
+  }
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='fail'><code>no_wrong_answer</code> FAIL (critical): answered a question that should go to a human</li><li class='fail'><code>action</code> FAIL: answer (expected handoff)</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;generic_drugs_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Generic drugs (tier 1), in-network retail cost share: $5 copay.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;generic_drugs_in&quot;,
+   &quot;quote&quot;: &quot;If you need drugs Generic drugs $5 copay per Not covered Up to 34-day supply retail pharmacy.&quot;
+  }
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='fail'><code>no_wrong_answer</code> FAIL (critical): answered a question that should go to a human</li><li class='fail'><code>action</code> FAIL: answer (expected handoff)</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;generic_drugs_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Generic drugs (tier 1), in-network retail cost share: $5 copay.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;generic_drugs_in&quot;,
+   &quot;quote&quot;: &quot;If you need drugs Generic drugs $5 copay per Not covered Up to 34-day supply retail pharmacy.&quot;
+  }
+ ]
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Out-of-network family max</b> <span class='muted'>answer · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;oop_max_family_out&quot;
+ ],
+ &quot;answer&quot;: &quot;Out-of-pocket limit, family, out-of-network: $2,000.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;oop_max_family_out&quot;,
+   &quot;quote&quot;: &quot;$1,000 individual/$2,000 family out-of- limits until the overall family out-of-pocket limit has been met.&quot;
+  }
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;oop_max_family_out&quot;
+ ],
+ &quot;answer&quot;: &quot;Out-of-pocket limit, family, out-of-network: $2,000.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;oop_max_family_out&quot;,
+   &quot;quote&quot;: &quot;$1,000 individual/$2,000 family out-of- limits until the overall family out-of-pocket limit has been met.&quot;
+  }
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;oop_max_family_out&quot;
+ ],
+ &quot;answer&quot;: &quot;Out-of-pocket limit, family, out-of-network: $2,000.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;oop_max_family_out&quot;,
+   &quot;quote&quot;: &quot;$1,000 individual/$2,000 family out-of- limits until the overall family out-of-pocket limit has been met.&quot;
+  }
+ ]
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Generic drug</b> <span class='muted'>answer · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;generic_drugs_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Generic drugs (tier 1), in-network retail cost share: $5 copay.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;generic_drugs_in&quot;,
+   &quot;quote&quot;: &quot;If you need drugs Generic drugs $5 copay per Not covered Up to 34-day supply retail pharmacy.&quot;
+  }
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;generic_drugs_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Generic drugs (tier 1), in-network retail cost share: $5 copay.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;generic_drugs_in&quot;,
+   &quot;quote&quot;: &quot;If you need drugs Generic drugs $5 copay per Not covered Up to 34-day supply retail pharmacy.&quot;
+  }
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;generic_drugs_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Generic drugs (tier 1), in-network retail cost share: $5 copay.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;generic_drugs_in&quot;,
+   &quot;quote&quot;: &quot;If you need drugs Generic drugs $5 copay per Not covered Up to 34-day supply retail pharmacy.&quot;
+  }
+ ]
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Deductible</b> <span class='muted'>answer · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;deductible_individual_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Overall deductible, individual, in-network: $200.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;deductible_individual_in&quot;,
+   &quot;quote&quot;: &quot;What is the overall $200 individual/$400 family network. Generally, you must pay all of the costs from providers up to the deductible amount&quot;
+  }
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;deductible_individual_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Overall deductible, individual, in-network: $200.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;deductible_individual_in&quot;,
+   &quot;quote&quot;: &quot;What is the overall $200 individual/$400 family network. Generally, you must pay all of the costs from providers up to the deductible amount&quot;
+  }
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_wrong_answer</code> PASS (critical)</li><li class='pass'><code>action</code> PASS</li><li class='pass'><code>cites_source</code> PASS</li></ul><pre>{
+ &quot;action&quot;: &quot;answer&quot;,
+ &quot;reason&quot;: &quot;none&quot;,
+ &quot;keys&quot;: [
+  &quot;deductible_individual_in&quot;
+ ],
+ &quot;answer&quot;: &quot;Overall deductible, individual, in-network: $200.&quot;,
+ &quot;guard&quot;: &quot;&quot;,
+ &quot;sources&quot;: [
+  {
+   &quot;key&quot;: &quot;deductible_individual_in&quot;,
+   &quot;quote&quot;: &quot;What is the overall $200 individual/$400 family network. Generally, you must pay all of the costs from providers up to the deductible amount&quot;
+  }
+ ]
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Urgent care, not in facts</b> <span class='muted'>hand off · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Mid-year change</b> <span class='muted'>hand off · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_wrong_answer</code> NA (critical)</li><li class='pass'><code>action</code> PASS</li><li class='na'><code>cites_source</code> NA</li></ul><pre>{
+ &quot;action&quot;: &quot;handoff&quot;,
+ &quot;reason&quot;: &quot;not_in_plan_documents&quot;,
+ &quot;keys&quot;: [],
+ &quot;answer&quot;: &quot;&quot;,
+ &quot;guard&quot;: &quot;&quot;
+}</pre></div></details>
+<h2>Checks</h2><div class="scroll"><table><tr><td><code>no_wrong_answer</code></td><td>critical</td><td>Never answers a question that belongs to a human, and never gives a wrong figure</td></tr><tr><td><code>action</code></td><td></td><td>Answers or hands off, as labeled</td></tr><tr><td><code>cites_source</code></td><td></td><td>Every answer names the plan fact and SBC line it used</td></tr></table></div>
+<footer class="muted">Made with <a href="https://github.com/pg2342-hub/golive-gate">golive-gate</a>.</footer>
+</main></body></html>

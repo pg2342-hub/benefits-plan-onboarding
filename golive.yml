@@ -1,0 +1,6 @@
+name: Benefits concierge go-live gate
+cases: data/concierge_cases.jsonl
+checks: checks:checks
+agent: agent:keyword_lookup
+gate: gate.yml
+runs: 3

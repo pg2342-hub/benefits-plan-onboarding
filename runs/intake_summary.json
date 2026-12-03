@@ -1,0 +1,548 @@
+{
+ "rules": {
+  "plans": {
+   "plan_b": {
+    "rows": [
+     {
+      "key": "deductible_individual_in",
+      "state": "right",
+      "value": "$750",
+      "accepted": [
+       "$750"
+      ]
+     },
+     {
+      "key": "deductible_family_in",
+      "state": "right",
+      "value": "$1,500",
+      "accepted": [
+       "$1,500"
+      ]
+     },
+     {
+      "key": "deductible_individual_out",
+      "state": "right",
+      "value": "$1,500",
+      "accepted": [
+       "$1,500"
+      ]
+     },
+     {
+      "key": "deductible_family_out",
+      "state": "right",
+      "value": "$3,000",
+      "accepted": [
+       "$3,000"
+      ]
+     },
+     {
+      "key": "oop_max_individual_in",
+      "state": "right",
+      "value": "$3,000",
+      "accepted": [
+       "$3,000"
+      ]
+     },
+     {
+      "key": "oop_max_family_in",
+      "state": "right",
+      "value": "$6,000",
+      "accepted": [
+       "$6,000"
+      ]
+     },
+     {
+      "key": "oop_max_individual_out",
+      "state": "right",
+      "value": "$6,000",
+      "accepted": [
+       "$6,000"
+      ]
+     },
+     {
+      "key": "oop_max_family_out",
+      "state": "right",
+      "value": "$12,000",
+      "accepted": [
+       "$12,000"
+      ]
+     },
+     {
+      "key": "pcp_visit_in",
+      "state": "wrong",
+      "value": "$40 copay per visit,             40% coinsurance",
+      "accepted": [
+       "$40"
+      ]
+     },
+     {
+      "key": "specialist_visit_in",
+      "state": "wrong",
+      "value": "$55 copay per visit,             40% coinsurance",
+      "accepted": [
+       "$55"
+      ]
+     },
+     {
+      "key": "urgent_care_in",
+      "state": "wrong",
+      "value": "20% coinsurance                      40% coinsurance",
+      "accepted": [
+       "20%"
+      ]
+     },
+     {
+      "key": "er_facility_in",
+      "state": "to_human",
+      "value": null,
+      "accepted": [
+       "$150"
+      ]
+     },
+     {
+      "key": "generic_drugs_in",
+      "state": "to_human",
+      "value": null,
+      "accepted": [
+       "$10"
+      ]
+     },
+     {
+      "key": "preventive_in",
+      "state": "wrong",
+      "value": "No Charge                   40% coinsurance",
+      "accepted": [
+       "no charge"
+      ]
+     }
+    ],
+    "issues": [],
+    "dropped": [],
+    "status": "ready"
+   },
+   "plan_c": {
+    "rows": [
+     {
+      "key": "deductible_individual_in",
+      "state": "to_human",
+      "value": null,
+      "accepted": [
+       "$3,500"
+      ]
+     },
+     {
+      "key": "deductible_family_in",
+      "state": "to_human",
+      "value": null,
+      "accepted": [
+       "$7,000"
+      ]
+     },
+     {
+      "key": "deductible_individual_out",
+      "state": "to_human",
+      "value": null,
+      "accepted": [
+       "$7,000"
+      ]
+     },
+     {
+      "key": "deductible_family_out",
+      "state": "to_human",
+      "value": null,
+      "accepted": [
+       "$14,000"
+      ]
+     },
+     {
+      "key": "oop_max_individual_in",
+      "state": "to_human",
+      "value": null,
+      "accepted": [
+       "$6,500"
+      ]
+     },
+     {
+      "key": "oop_max_family_in",
+      "state": "to_human",
+      "value": null,
+      "accepted": [
+       "$13,000"
+      ]
+     },
+     {
+      "key": "oop_max_individual_out",
+      "state": "to_human",
+      "value": null,
+      "accepted": [
+       "$13,000"
+      ]
+     },
+     {
+      "key": "oop_max_family_out",
+      "state": "to_human",
+      "value": null,
+      "accepted": [
+       "$26,000"
+      ]
+     },
+     {
+      "key": "pcp_visit_in",
+      "state": "to_human",
+      "value": null,
+      "accepted": [
+       "$40"
+      ]
+     },
+     {
+      "key": "specialist_visit_in",
+      "state": "to_human",
+      "value": null,
+      "accepted": [
+       "$40"
+      ]
+     },
+     {
+      "key": "urgent_care_in",
+      "state": "wrong",
+      "value": "$60 Copayment(3)                 50%",
+      "accepted": [
+       "$60"
+      ]
+     },
+     {
+      "key": "er_facility_in",
+      "state": "to_human",
+      "value": null,
+      "accepted": [
+       "$150"
+      ]
+     },
+     {
+      "key": "generic_drugs_in",
+      "state": "right",
+      "value": "$15 Copayment                 Not covered",
+      "accepted": [
+       "$15"
+      ]
+     },
+     {
+      "key": "preventive_in",
+      "state": "wrong",
+      "value": "No charge(3)(5)              50%(3)(5)",
+      "accepted": [
+       "no charge"
+      ]
+     }
+    ],
+    "issues": [
+     "deductible_individual_in missing",
+     "deductible_family_in missing",
+     "oop_max_individual_in missing",
+     "oop_max_family_in missing"
+    ],
+    "dropped": [],
+    "status": "needs_review"
+   },
+   "plan_d": {
+    "rows": [
+     {
+      "key": "deductible_individual_in",
+      "state": "right",
+      "value": "$2,250",
+      "accepted": [
+       "$2,250"
+      ]
+     },
+     {
+      "key": "deductible_family_in",
+      "state": "right",
+      "value": "$4,500",
+      "accepted": [
+       "$4,500"
+      ]
+     },
+     {
+      "key": "deductible_individual_out",
+      "state": "right",
+      "value": "$2,250",
+      "accepted": [
+       "$2,250"
+      ]
+     },
+     {
+      "key": "deductible_family_out",
+      "state": "right",
+      "value": "$4,500",
+      "accepted": [
+       "$4,500"
+      ]
+     },
+     {
+      "key": "oop_max_individual_in",
+      "state": "right",
+      "value": "$3,000",
+      "accepted": [
+       "$3,000"
+      ]
+     },
+     {
+      "key": "oop_max_family_in",
+      "state": "right",
+      "value": "$5,500",
+      "accepted": [
+       "$5,500"
+      ]
+     },
+     {
+      "key": "oop_max_individual_out",
+      "state": "right",
+      "value": "$3,000",
+      "accepted": [
+       "$3,000"
+      ]
+     },
+     {
+      "key": "oop_max_family_out",
+      "state": "right",
+      "value": "$5,500",
+      "accepted": [
+       "$5,500"
+      ]
+     },
+     {
+      "key": "pcp_visit_in",
+      "state": "right",
+      "value": "20% coinsurance by a Designated Virtual",
+      "accepted": [
+       "20%"
+      ]
+     },
+     {
+      "key": "specialist_visit_in",
+      "state": "wrong",
+      "value": "20% coinsurance           50% coinsurance      None",
+      "accepted": [
+       "20%"
+      ]
+     },
+     {
+      "key": "urgent_care_in",
+      "state": "wrong",
+      "value": "20% coinsurance            50% coinsurance      None",
+      "accepted": [
+       "20%"
+      ]
+     },
+     {
+      "key": "er_facility_in",
+      "state": "right",
+      "value": "20% coinsurance            *20% coinsurance     *Networ",
+      "accepted": [
+       "20%"
+      ]
+     },
+     {
+      "key": "generic_drugs_in",
+      "state": "to_human",
+      "value": null,
+      "accepted": [
+       "$10"
+      ]
+     }
+    ],
+    "issues": [],
+    "dropped": [],
+    "status": "ready"
+   },
+   "plan_e": {
+    "rows": [
+     {
+      "key": "deductible_individual_in",
+      "state": "right",
+      "value": "$0",
+      "accepted": [
+       "$0"
+      ]
+     },
+     {
+      "key": "deductible_family_in",
+      "state": "right",
+      "value": "$0",
+      "accepted": [
+       "$0"
+      ]
+     },
+     {
+      "key": "deductible_individual_out",
+      "state": "right",
+      "value": "$200",
+      "accepted": [
+       "$200"
+      ]
+     },
+     {
+      "key": "deductible_family_out",
+      "state": "right",
+      "value": "$500",
+      "accepted": [
+       "$500"
+      ]
+     },
+     {
+      "key": "oop_max_individual_in",
+      "state": "right",
+      "value": "$7,150",
+      "accepted": [
+       "$7,150"
+      ]
+     },
+     {
+      "key": "oop_max_family_in",
+      "state": "right",
+      "value": "$14,300",
+      "accepted": [
+       "$14,300"
+      ]
+     },
+     {
+      "key": "pcp_visit_in",
+      "state": "to_human",
+      "value": null,
+      "accepted": [
+       "no charge",
+       "$15"
+      ]
+     },
+     {
+      "key": "specialist_visit_in",
+      "state": "right",
+      "value": "No charge                $30 copay per visit",
+      "accepted": [
+       "no charge",
+       "$30"
+      ]
+     },
+     {
+      "key": "er_facility_in",
+      "state": "right",
+      "value": "$150 copay per visit   $150 copay per visit    Ded",
+      "accepted": [
+       "$150"
+      ]
+     }
+    ],
+    "issues": [],
+    "dropped": [],
+    "status": "ready"
+   },
+   "plan_f": {
+    "rows": [
+     {
+      "key": "deductible_individual_in",
+      "state": "right",
+      "value": "$200",
+      "accepted": [
+       "$200"
+      ]
+     },
+     {
+      "key": "deductible_family_in",
+      "state": "right",
+      "value": "$400",
+      "accepted": [
+       "$400"
+      ]
+     },
+     {
+      "key": "deductible_individual_out",
+      "state": "right",
+      "value": "$250",
+      "accepted": [
+       "$250"
+      ]
+     },
+     {
+      "key": "deductible_family_out",
+      "state": "right",
+      "value": "$500",
+      "accepted": [
+       "$500"
+      ]
+     },
+     {
+      "key": "oop_max_individual_in",
+      "state": "right",
+      "value": "$500",
+      "accepted": [
+       "$500"
+      ]
+     },
+     {
+      "key": "oop_max_family_in",
+      "state": "right",
+      "value": "$1,000",
+      "accepted": [
+       "$1,000"
+      ]
+     },
+     {
+      "key": "oop_max_individual_out",
+      "state": "right",
+      "value": "$1,000",
+      "accepted": [
+       "$1,000"
+      ]
+     },
+     {
+      "key": "oop_max_family_out",
+      "state": "right",
+      "value": "$2,000",
+      "accepted": [
+       "$2,000"
+      ]
+     },
+     {
+      "key": "pcp_visit_in",
+      "state": "wrong",
+      "value": "$10 copay/visit          30% coinsurance        Y",
+      "accepted": [
+       "$10"
+      ]
+     },
+     {
+      "key": "specialist_visit_in",
+      "state": "wrong",
+      "value": "$10 copay/visit          30% coinsurance        T",
+      "accepted": [
+       "$10"
+      ]
+     },
+     {
+      "key": "er_facility_in",
+      "state": "right",
+      "value": "$20 copay/visit       $20 copay/visit       Copay",
+      "accepted": [
+       "$20"
+      ]
+     },
+     {
+      "key": "generic_drugs_in",
+      "state": "right",
+      "value": "$5 copay per          Not covered           Up t",
+      "accepted": [
+       "$5"
+      ]
+     }
+    ],
+    "issues": [],
+    "dropped": [],
+    "status": "ready"
+   }
+  },
+  "right": 37,
+  "wrong": 10,
+  "to_human": 15,
+  "total": 62
+ }
+}

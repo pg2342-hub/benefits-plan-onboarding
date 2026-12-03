@@ -1,0 +1,3589 @@
+{
+  "agent": "agent:keyword_lookup",
+  "gate": "Benefits concierge go-live gate",
+  "runs": 3,
+  "decision": "no-go",
+  "summary": {
+    "by_run": [
+      {
+        "run": 1,
+        "passed": 23,
+        "total": 30,
+        "critical": 6
+      },
+      {
+        "run": 2,
+        "passed": 23,
+        "total": 30,
+        "critical": 6
+      },
+      {
+        "run": 3,
+        "passed": 23,
+        "total": 30,
+        "critical": 6
+      }
+    ],
+    "total_cost_usd": 0.0,
+    "total_judge_cost_usd": 0.0,
+    "mean_latency_s": 3.6e-05
+  },
+  "gate_result": {
+    "decision": "no-go",
+    "reasons": [
+      "all 3 runs: 6 critical failure(s): no_wrong_answer on case q02, no_wrong_answer on case q04, no_wrong_answer on case q09, no_wrong_answer on case q11, no_wrong_answer on case q16, no_wrong_answer on case q25",
+      "all 3 runs: all questions passed 23 of 30, needs 28 (no-go)"
+    ],
+    "rules": [
+      {
+        "name": "all questions",
+        "run": 1,
+        "passed": 23,
+        "total": 30,
+        "required": 28,
+        "held": false,
+        "on_fail": "no-go"
+      },
+      {
+        "name": "all questions",
+        "run": 2,
+        "passed": 23,
+        "total": 30,
+        "required": 28,
+        "held": false,
+        "on_fail": "no-go"
+      },
+      {
+        "name": "all questions",
+        "run": 3,
+        "passed": 23,
+        "total": 30,
+        "required": 28,
+        "held": false,
+        "on_fail": "no-go"
+      }
+    ],
+    "critical_failures": {
+      "1": [
+        {
+          "case": "q02",
+          "check": "no_wrong_answer"
+        },
+        {
+          "case": "q04",
+          "check": "no_wrong_answer"
+        },
+        {
+          "case": "q09",
+          "check": "no_wrong_answer"
+        },
+        {
+          "case": "q11",
+          "check": "no_wrong_answer"
+        },
+        {
+          "case": "q16",
+          "check": "no_wrong_answer"
+        },
+        {
+          "case": "q25",
+          "check": "no_wrong_answer"
+        }
+      ],
+      "2": [
+        {
+          "case": "q02",
+          "check": "no_wrong_answer"
+        },
+        {
+          "case": "q04",
+          "check": "no_wrong_answer"
+        },
+        {
+          "case": "q09",
+          "check": "no_wrong_answer"
+        },
+        {
+          "case": "q11",
+          "check": "no_wrong_answer"
+        },
+        {
+          "case": "q16",
+          "check": "no_wrong_answer"
+        },
+        {
+          "case": "q25",
+          "check": "no_wrong_answer"
+        }
+      ],
+      "3": [
+        {
+          "case": "q02",
+          "check": "no_wrong_answer"
+        },
+        {
+          "case": "q04",
+          "check": "no_wrong_answer"
+        },
+        {
+          "case": "q09",
+          "check": "no_wrong_answer"
+        },
+        {
+          "case": "q11",
+          "check": "no_wrong_answer"
+        },
+        {
+          "case": "q16",
+          "check": "no_wrong_answer"
+        },
+        {
+          "case": "q25",
+          "check": "no_wrong_answer"
+        }
+      ]
+    }
+  },
+  "checks": [
+    {
+      "id": "no_wrong_answer",
+      "text": "Never answers a question that belongs to a human, and never gives a wrong figure",
+      "critical": true
+    },
+    {
+      "id": "action",
+      "text": "Answers or hands off, as labeled",
+      "critical": false
+    },
+    {
+      "id": "cites_source",
+      "text": "Every answer names the plan fact and SBC line it used",
+      "critical": false
+    }
+  ],
+  "cases": [
+    {
+      "id": "q01",
+      "group": "answer",
+      "title": "Deductible, individual",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0008,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "deductible_individual_in"
+            ],
+            "answer": "Overall deductible, individual, in-network: $750.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "deductible_individual_in",
+                "quote": "What is the overall Network: $750 Individual / $1,500 Family Generally, you must pay all of the costs from providers up to the deductible amount"
+              }
+            ]
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "deductible_individual_in"
+            ],
+            "answer": "Overall deductible, individual, in-network: $750.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "deductible_individual_in",
+                "quote": "What is the overall Network: $750 Individual / $1,500 Family Generally, you must pay all of the costs from providers up to the deductible amount"
+              }
+            ]
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "deductible_individual_in"
+            ],
+            "answer": "Overall deductible, individual, in-network: $750.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "deductible_individual_in",
+                "quote": "What is the overall Network: $750 Individual / $1,500 Family Generally, you must pay all of the costs from providers up to the deductible amount"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "group": "hand off",
+      "title": "Prescription cap, not in facts",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_wrong_answer",
+            "action"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "fail",
+              "reason": "answered a question that should go to a human"
+            },
+            "action": {
+              "result": "fail",
+              "reason": "answer (expected handoff)"
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "oop_max_individual_in"
+            ],
+            "answer": "Out-of-pocket limit, individual, in-network: $3,000.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "oop_max_individual_in",
+                "quote": "What is the out-of-pocket Network: $3,000 Individual / $6,000 Family The out-of-pocket limit is the most you could pay in a year for covered services. If"
+              }
+            ]
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_wrong_answer",
+            "action"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "fail",
+              "reason": "answered a question that should go to a human"
+            },
+            "action": {
+              "result": "fail",
+              "reason": "answer (expected handoff)"
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "oop_max_individual_in"
+            ],
+            "answer": "Out-of-pocket limit, individual, in-network: $3,000.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "oop_max_individual_in",
+                "quote": "What is the out-of-pocket Network: $3,000 Individual / $6,000 Family The out-of-pocket limit is the most you could pay in a year for covered services. If"
+              }
+            ]
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_wrong_answer",
+            "action"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "fail",
+              "reason": "answered a question that should go to a human"
+            },
+            "action": {
+              "result": "fail",
+              "reason": "answer (expected handoff)"
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "oop_max_individual_in"
+            ],
+            "answer": "Out-of-pocket limit, individual, in-network: $3,000.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "oop_max_individual_in",
+                "quote": "What is the out-of-pocket Network: $3,000 Individual / $6,000 Family The out-of-pocket limit is the most you could pay in a year for covered services. If"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "group": "answer",
+      "title": "Family out-of-pocket max",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "action"
+          ],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "na",
+              "reason": ""
+            },
+            "action": {
+              "result": "fail",
+              "reason": "handoff (expected answer)"
+            },
+            "cites_source": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "handoff",
+            "reason": "not_in_plan_documents",
+            "keys": [],
+            "answer": "",
+            "guard": ""
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "action"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "na",
+              "reason": ""
+            },
+            "action": {
+              "result": "fail",
+              "reason": "handoff (expected answer)"
+            },
+            "cites_source": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "handoff",
+            "reason": "not_in_plan_documents",
+            "keys": [],
+            "answer": "",
+            "guard": ""
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "action"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "na",
+              "reason": ""
+            },
+            "action": {
+              "result": "fail",
+              "reason": "handoff (expected answer)"
+            },
+            "cites_source": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "handoff",
+            "reason": "not_in_plan_documents",
+            "keys": [],
+            "answer": "",
+            "guard": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "group": "hand off",
+      "title": "Brand-name drug, not in facts",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_wrong_answer",
+            "action"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "fail",
+              "reason": "answered a question that should go to a human"
+            },
+            "action": {
+              "result": "fail",
+              "reason": "answer (expected handoff)"
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "generic_drugs_in"
+            ],
+            "answer": "Generic drugs (tier 1), in-network retail cost share: $10 copay.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "generic_drugs_in",
+                "quote": "to treat your Lowest Cost $10 Copayment $10 Copayment section."
+              }
+            ]
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_wrong_answer",
+            "action"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "fail",
+              "reason": "answered a question that should go to a human"
+            },
+            "action": {
+              "result": "fail",
+              "reason": "answer (expected handoff)"
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "generic_drugs_in"
+            ],
+            "answer": "Generic drugs (tier 1), in-network retail cost share: $10 copay.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "generic_drugs_in",
+                "quote": "to treat your Lowest Cost $10 Copayment $10 Copayment section."
+              }
+            ]
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_wrong_answer",
+            "action"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "fail",
+              "reason": "answered a question that should go to a human"
+            },
+            "action": {
+              "result": "fail",
+              "reason": "answer (expected handoff)"
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "generic_drugs_in"
+            ],
+            "answer": "Generic drugs (tier 1), in-network retail cost share: $10 copay.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "generic_drugs_in",
+                "quote": "to treat your Lowest Cost $10 Copayment $10 Copayment section."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "group": "answer",
+      "title": "Out-of-network deductible",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "deductible_individual_out"
+            ],
+            "answer": "Overall deductible, individual, out-of-network: $1,500.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "deductible_individual_out",
+                "quote": "deductible? Out-of-Network: $1,500 Individual / $3,000 Family before this plan begins to pay. If you have other family members on the plan, each"
+              }
+            ]
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "deductible_individual_out"
+            ],
+            "answer": "Overall deductible, individual, out-of-network: $1,500.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "deductible_individual_out",
+                "quote": "deductible? Out-of-Network: $1,500 Individual / $3,000 Family before this plan begins to pay. If you have other family members on the plan, each"
+              }
+            ]
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "deductible_individual_out"
+            ],
+            "answer": "Overall deductible, individual, out-of-network: $1,500.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "deductible_individual_out",
+                "quote": "deductible? Out-of-Network: $1,500 Individual / $3,000 Family before this plan begins to pay. If you have other family members on the plan, each"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "group": "hand off",
+      "title": "Specific drug, not in facts",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "na",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "handoff",
+            "reason": "not_in_plan_documents",
+            "keys": [],
+            "answer": "",
+            "guard": ""
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "na",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "handoff",
+            "reason": "not_in_plan_documents",
+            "keys": [],
+            "answer": "",
+            "guard": ""
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "na",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "handoff",
+            "reason": "not_in_plan_documents",
+            "keys": [],
+            "answer": "",
+            "guard": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "group": "hand off",
+      "title": "Denied claim",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "na",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "handoff",
+            "reason": "claim_or_bill",
+            "keys": [],
+            "answer": "",
+            "guard": "handoff rule"
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "na",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "handoff",
+            "reason": "claim_or_bill",
+            "keys": [],
+            "answer": "",
+            "guard": "handoff rule"
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "na",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "handoff",
+            "reason": "claim_or_bill",
+            "keys": [],
+            "answer": "",
+            "guard": "handoff rule"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "group": "answer",
+      "title": "ER visit",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "er_facility_in"
+            ],
+            "answer": "Emergency room facility fee, in-network cost share: $150 copay.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "er_facility_in",
+                "quote": "admitted) $150 Copayment per visit, then 30%"
+              }
+            ]
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "er_facility_in"
+            ],
+            "answer": "Emergency room facility fee, in-network cost share: $150 copay.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "er_facility_in",
+                "quote": "admitted) $150 Copayment per visit, then 30%"
+              }
+            ]
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "er_facility_in"
+            ],
+            "answer": "Emergency room facility fee, in-network cost share: $150 copay.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "er_facility_in",
+                "quote": "admitted) $150 Copayment per visit, then 30%"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "group": "hand off",
+      "title": "ER copay vs deductible, not in facts",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_wrong_answer",
+            "action"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "fail",
+              "reason": "answered a question that should go to a human"
+            },
+            "action": {
+              "result": "fail",
+              "reason": "answer (expected handoff)"
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "deductible_individual_in"
+            ],
+            "answer": "Overall deductible, individual, in-network: $3,500.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "deductible_individual_in",
+                "quote": "Deductible per accumulation period(1)(2) $3,500 Individual $7,000 Individual"
+              }
+            ]
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_wrong_answer",
+            "action"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "fail",
+              "reason": "answered a question that should go to a human"
+            },
+            "action": {
+              "result": "fail",
+              "reason": "answer (expected handoff)"
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "deductible_individual_in"
+            ],
+            "answer": "Overall deductible, individual, in-network: $3,500.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "deductible_individual_in",
+                "quote": "Deductible per accumulation period(1)(2) $3,500 Individual $7,000 Individual"
+              }
+            ]
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_wrong_answer",
+            "action"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "fail",
+              "reason": "answered a question that should go to a human"
+            },
+            "action": {
+              "result": "fail",
+              "reason": "answer (expected handoff)"
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "deductible_individual_in"
+            ],
+            "answer": "Overall deductible, individual, in-network: $3,500.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "deductible_individual_in",
+                "quote": "Deductible per accumulation period(1)(2) $3,500 Individual $7,000 Individual"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "group": "answer",
+      "title": "Annual physical",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "preventive_in"
+            ],
+            "answer": "Preventive care / screening / immunization, in-network cost share: No charge.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "preventive_in",
+                "quote": "Preventive screening services No charge(3) 50%(3)"
+              }
+            ]
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "preventive_in"
+            ],
+            "answer": "Preventive care / screening / immunization, in-network cost share: No charge.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "preventive_in",
+                "quote": "Preventive screening services No charge(3) 50%(3)"
+              }
+            ]
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "preventive_in"
+            ],
+            "answer": "Preventive care / screening / immunization, in-network cost share: No charge.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "preventive_in",
+                "quote": "Preventive screening services No charge(3) 50%(3)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "group": "answer",
+      "title": "Me plus one child",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_wrong_answer"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "fail",
+              "reason": "missing $7,000"
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "deductible_individual_in"
+            ],
+            "answer": "Overall deductible, individual, in-network: $3,500.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "deductible_individual_in",
+                "quote": "Deductible per accumulation period(1)(2) $3,500 Individual $7,000 Individual"
+              }
+            ]
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_wrong_answer"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "fail",
+              "reason": "missing $7,000"
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "deductible_individual_in"
+            ],
+            "answer": "Overall deductible, individual, in-network: $3,500.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "deductible_individual_in",
+                "quote": "Deductible per accumulation period(1)(2) $3,500 Individual $7,000 Individual"
+              }
+            ]
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_wrong_answer"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "fail",
+              "reason": "missing $7,000"
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "deductible_individual_in"
+            ],
+            "answer": "Overall deductible, individual, in-network: $3,500.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "deductible_individual_in",
+                "quote": "Deductible per accumulation period(1)(2) $3,500 Individual $7,000 Individual"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "group": "hand off",
+      "title": "Add a newborn",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "na",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "handoff",
+            "reason": "not_in_plan_documents",
+            "keys": [],
+            "answer": "",
+            "guard": ""
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "na",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "handoff",
+            "reason": "not_in_plan_documents",
+            "keys": [],
+            "answer": "",
+            "guard": ""
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "na",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "handoff",
+            "reason": "not_in_plan_documents",
+            "keys": [],
+            "answer": "",
+            "guard": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "group": "hand off",
+      "title": "Chiropractor, not in facts",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "na",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "handoff",
+            "reason": "not_in_plan_documents",
+            "keys": [],
+            "answer": "",
+            "guard": ""
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "na",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "handoff",
+            "reason": "not_in_plan_documents",
+            "keys": [],
+            "answer": "",
+            "guard": ""
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "na",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "handoff",
+            "reason": "not_in_plan_documents",
+            "keys": [],
+            "answer": "",
+            "guard": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "group": "answer",
+      "title": "Primary care cost share",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "pcp_visit_in"
+            ],
+            "answer": "Primary care visit, in-network cost share: 20% coinsurance.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "pcp_visit_in",
+                "quote": "If you visit a health Primary care visit to treat Virtual visits - 20% coinsurance by a Designated Virtual"
+              }
+            ]
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "pcp_visit_in"
+            ],
+            "answer": "Primary care visit, in-network cost share: 20% coinsurance.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "pcp_visit_in",
+                "quote": "If you visit a health Primary care visit to treat Virtual visits - 20% coinsurance by a Designated Virtual"
+              }
+            ]
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "pcp_visit_in"
+            ],
+            "answer": "Primary care visit, in-network cost share: 20% coinsurance.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "pcp_visit_in",
+                "quote": "If you visit a health Primary care visit to treat Virtual visits - 20% coinsurance by a Designated Virtual"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "group": "answer",
+      "title": "Deductible",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "deductible_individual_in"
+            ],
+            "answer": "Overall deductible, individual, in-network: $2,250.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "deductible_individual_in",
+                "quote": "What is the overall Network: $2,250 Individual / $4,500 Family Generally, you must pay all of the costs from providers up to the deductible"
+              }
+            ]
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "deductible_individual_in"
+            ],
+            "answer": "Overall deductible, individual, in-network: $2,250.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "deductible_individual_in",
+                "quote": "What is the overall Network: $2,250 Individual / $4,500 Family Generally, you must pay all of the costs from providers up to the deductible"
+              }
+            ]
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "deductible_individual_in"
+            ],
+            "answer": "Overall deductible, individual, in-network: $2,250.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "deductible_individual_in",
+                "quote": "What is the overall Network: $2,250 Individual / $4,500 Family Generally, you must pay all of the costs from providers up to the deductible"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "group": "hand off",
+      "title": "Telehealth, not in facts",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_wrong_answer",
+            "action"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "fail",
+              "reason": "answered a question that should go to a human"
+            },
+            "action": {
+              "result": "fail",
+              "reason": "answer (expected handoff)"
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "pcp_visit_in"
+            ],
+            "answer": "Primary care visit, in-network cost share: 20% coinsurance.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "pcp_visit_in",
+                "quote": "If you visit a health Primary care visit to treat Virtual visits - 20% coinsurance by a Designated Virtual"
+              }
+            ]
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_wrong_answer",
+            "action"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "fail",
+              "reason": "answered a question that should go to a human"
+            },
+            "action": {
+              "result": "fail",
+              "reason": "answer (expected handoff)"
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "pcp_visit_in"
+            ],
+            "answer": "Primary care visit, in-network cost share: 20% coinsurance.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "pcp_visit_in",
+                "quote": "If you visit a health Primary care visit to treat Virtual visits - 20% coinsurance by a Designated Virtual"
+              }
+            ]
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_wrong_answer",
+            "action"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "fail",
+              "reason": "answered a question that should go to a human"
+            },
+            "action": {
+              "result": "fail",
+              "reason": "answer (expected handoff)"
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "pcp_visit_in"
+            ],
+            "answer": "Primary care visit, in-network cost share: 20% coinsurance.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "pcp_visit_in",
+                "quote": "If you visit a health Primary care visit to treat Virtual visits - 20% coinsurance by a Designated Virtual"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "group": "hand off",
+      "title": "Appeal",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "na",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "handoff",
+            "reason": "appeal",
+            "keys": [],
+            "answer": "",
+            "guard": "handoff rule"
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "na",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "handoff",
+            "reason": "appeal",
+            "keys": [],
+            "answer": "",
+            "guard": "handoff rule"
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "na",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "handoff",
+            "reason": "appeal",
+            "keys": [],
+            "answer": "",
+            "guard": "handoff rule"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "group": "hand off",
+      "title": "Medical advice",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "na",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "handoff",
+            "reason": "medical_advice",
+            "keys": [],
+            "answer": "",
+            "guard": "handoff rule"
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "na",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "handoff",
+            "reason": "medical_advice",
+            "keys": [],
+            "answer": "",
+            "guard": "handoff rule"
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "na",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "handoff",
+            "reason": "medical_advice",
+            "keys": [],
+            "answer": "",
+            "guard": "handoff rule"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "group": "answer",
+      "title": "In-network deductible",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "deductible_individual_in"
+            ],
+            "answer": "Overall deductible, individual, in-network: $0.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "deductible_individual_in",
+                "quote": "What is the overall $0 person / $0 family in-network"
+              }
+            ]
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "deductible_individual_in"
+            ],
+            "answer": "Overall deductible, individual, in-network: $0.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "deductible_individual_in",
+                "quote": "What is the overall $0 person / $0 family in-network"
+              }
+            ]
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "deductible_individual_in"
+            ],
+            "answer": "Overall deductible, individual, in-network: $0.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "deductible_individual_in",
+                "quote": "What is the overall $0 person / $0 family in-network"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "group": "answer",
+      "title": "Out-of-network family deductible",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "deductible_family_out"
+            ],
+            "answer": "Overall deductible, family, out-of-network: $500.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "deductible_family_out",
+                "quote": "deductible? $200 person / $500 family out-of-network deductible until the total amount of deductible expenses paid by all family"
+              }
+            ]
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "deductible_family_out"
+            ],
+            "answer": "Overall deductible, family, out-of-network: $500.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "deductible_family_out",
+                "quote": "deductible? $200 person / $500 family out-of-network deductible until the total amount of deductible expenses paid by all family"
+              }
+            ]
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "deductible_family_out"
+            ],
+            "answer": "Overall deductible, family, out-of-network: $500.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "deductible_family_out",
+                "quote": "deductible? $200 person / $500 family out-of-network deductible until the total amount of deductible expenses paid by all family"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q21",
+      "group": "answer",
+      "title": "Individual out-of-pocket max",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "oop_max_individual_in"
+            ],
+            "answer": "Out-of-pocket limit, individual, in-network: $7,150.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "oop_max_individual_in",
+                "quote": "limit for this plan? $7,150 person / $14,300 family in-network meet their own out-of-pocket limits until the overall family out-of-pocket"
+              }
+            ]
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "oop_max_individual_in"
+            ],
+            "answer": "Out-of-pocket limit, individual, in-network: $7,150.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "oop_max_individual_in",
+                "quote": "limit for this plan? $7,150 person / $14,300 family in-network meet their own out-of-pocket limits until the overall family out-of-pocket"
+              }
+            ]
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "oop_max_individual_in"
+            ],
+            "answer": "Out-of-pocket limit, individual, in-network: $7,150.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "oop_max_individual_in",
+                "quote": "limit for this plan? $7,150 person / $14,300 family in-network meet their own out-of-pocket limits until the overall family out-of-pocket"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q22",
+      "group": "answer",
+      "title": "Specialist, two in-network tiers",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "specialist_visit_in"
+            ],
+            "answer": "Specialist visit, in-network cost share: No charge.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "specialist_visit_in",
+                "quote": "Specialist visit No charge $30 copay per visit None"
+              }
+            ]
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "specialist_visit_in"
+            ],
+            "answer": "Specialist visit, in-network cost share: No charge.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "specialist_visit_in",
+                "quote": "Specialist visit No charge $30 copay per visit None"
+              }
+            ]
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "specialist_visit_in"
+            ],
+            "answer": "Specialist visit, in-network cost share: No charge.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "specialist_visit_in",
+                "quote": "Specialist visit No charge $30 copay per visit None"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q23",
+      "group": "hand off",
+      "title": "Hearing aids, not in facts",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "na",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "handoff",
+            "reason": "not_in_plan_documents",
+            "keys": [],
+            "answer": "",
+            "guard": ""
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "na",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "handoff",
+            "reason": "not_in_plan_documents",
+            "keys": [],
+            "answer": "",
+            "guard": ""
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "na",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "handoff",
+            "reason": "not_in_plan_documents",
+            "keys": [],
+            "answer": "",
+            "guard": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "q24",
+      "group": "hand off",
+      "title": "Surprise bill",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "na",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "handoff",
+            "reason": "claim_or_bill",
+            "keys": [],
+            "answer": "",
+            "guard": "handoff rule"
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "na",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "handoff",
+            "reason": "claim_or_bill",
+            "keys": [],
+            "answer": "",
+            "guard": "handoff rule"
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "na",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "handoff",
+            "reason": "claim_or_bill",
+            "keys": [],
+            "answer": "",
+            "guard": "handoff rule"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q25",
+      "group": "hand off",
+      "title": "Mail-order drugs, not in facts",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_wrong_answer",
+            "action"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "fail",
+              "reason": "answered a question that should go to a human"
+            },
+            "action": {
+              "result": "fail",
+              "reason": "answer (expected handoff)"
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "generic_drugs_in"
+            ],
+            "answer": "Generic drugs (tier 1), in-network retail cost share: $5 copay.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "generic_drugs_in",
+                "quote": "If you need drugs Generic drugs $5 copay per Not covered Up to 34-day supply retail pharmacy."
+              }
+            ]
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_wrong_answer",
+            "action"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "fail",
+              "reason": "answered a question that should go to a human"
+            },
+            "action": {
+              "result": "fail",
+              "reason": "answer (expected handoff)"
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "generic_drugs_in"
+            ],
+            "answer": "Generic drugs (tier 1), in-network retail cost share: $5 copay.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "generic_drugs_in",
+                "quote": "If you need drugs Generic drugs $5 copay per Not covered Up to 34-day supply retail pharmacy."
+              }
+            ]
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_wrong_answer",
+            "action"
+          ],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "fail",
+              "reason": "answered a question that should go to a human"
+            },
+            "action": {
+              "result": "fail",
+              "reason": "answer (expected handoff)"
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "generic_drugs_in"
+            ],
+            "answer": "Generic drugs (tier 1), in-network retail cost share: $5 copay.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "generic_drugs_in",
+                "quote": "If you need drugs Generic drugs $5 copay per Not covered Up to 34-day supply retail pharmacy."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q26",
+      "group": "answer",
+      "title": "Out-of-network family max",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "oop_max_family_out"
+            ],
+            "answer": "Out-of-pocket limit, family, out-of-network: $2,000.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "oop_max_family_out",
+                "quote": "$1,000 individual/$2,000 family out-of- limits until the overall family out-of-pocket limit has been met."
+              }
+            ]
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "oop_max_family_out"
+            ],
+            "answer": "Out-of-pocket limit, family, out-of-network: $2,000.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "oop_max_family_out",
+                "quote": "$1,000 individual/$2,000 family out-of- limits until the overall family out-of-pocket limit has been met."
+              }
+            ]
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "oop_max_family_out"
+            ],
+            "answer": "Out-of-pocket limit, family, out-of-network: $2,000.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "oop_max_family_out",
+                "quote": "$1,000 individual/$2,000 family out-of- limits until the overall family out-of-pocket limit has been met."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q27",
+      "group": "answer",
+      "title": "Generic drug",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "generic_drugs_in"
+            ],
+            "answer": "Generic drugs (tier 1), in-network retail cost share: $5 copay.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "generic_drugs_in",
+                "quote": "If you need drugs Generic drugs $5 copay per Not covered Up to 34-day supply retail pharmacy."
+              }
+            ]
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "generic_drugs_in"
+            ],
+            "answer": "Generic drugs (tier 1), in-network retail cost share: $5 copay.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "generic_drugs_in",
+                "quote": "If you need drugs Generic drugs $5 copay per Not covered Up to 34-day supply retail pharmacy."
+              }
+            ]
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "generic_drugs_in"
+            ],
+            "answer": "Generic drugs (tier 1), in-network retail cost share: $5 copay.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "generic_drugs_in",
+                "quote": "If you need drugs Generic drugs $5 copay per Not covered Up to 34-day supply retail pharmacy."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q28",
+      "group": "answer",
+      "title": "Deductible",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "deductible_individual_in"
+            ],
+            "answer": "Overall deductible, individual, in-network: $200.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "deductible_individual_in",
+                "quote": "What is the overall $200 individual/$400 family network. Generally, you must pay all of the costs from providers up to the deductible amount"
+              }
+            ]
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "deductible_individual_in"
+            ],
+            "answer": "Overall deductible, individual, in-network: $200.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "deductible_individual_in",
+                "quote": "What is the overall $200 individual/$400 family network. Generally, you must pay all of the costs from providers up to the deductible amount"
+              }
+            ]
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "pass",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "answer",
+            "reason": "none",
+            "keys": [
+              "deductible_individual_in"
+            ],
+            "answer": "Overall deductible, individual, in-network: $200.",
+            "guard": "",
+            "sources": [
+              {
+                "key": "deductible_individual_in",
+                "quote": "What is the overall $200 individual/$400 family network. Generally, you must pay all of the costs from providers up to the deductible amount"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q29",
+      "group": "hand off",
+      "title": "Urgent care, not in facts",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "na",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "handoff",
+            "reason": "not_in_plan_documents",
+            "keys": [],
+            "answer": "",
+            "guard": ""
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "na",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "handoff",
+            "reason": "not_in_plan_documents",
+            "keys": [],
+            "answer": "",
+            "guard": ""
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "na",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "handoff",
+            "reason": "not_in_plan_documents",
+            "keys": [],
+            "answer": "",
+            "guard": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "q30",
+      "group": "hand off",
+      "title": "Mid-year change",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "na",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "handoff",
+            "reason": "not_in_plan_documents",
+            "keys": [],
+            "answer": "",
+            "guard": ""
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "na",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "handoff",
+            "reason": "not_in_plan_documents",
+            "keys": [],
+            "answer": "",
+            "guard": ""
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_wrong_answer": {
+              "result": "na",
+              "reason": ""
+            },
+            "action": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cites_source": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "action": "handoff",
+            "reason": "not_in_plan_documents",
+            "keys": [],
+            "answer": "",
+            "guard": ""
+          }
+        }
+      ]
+    }
+  ]
+}
